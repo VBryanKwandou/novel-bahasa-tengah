@@ -116,6 +116,9 @@ bertabrakan. Sebelum menulis ulang ekstra, cari (grep) nama tempat, jam, umur, d
 - Kalau ekstra yang benar dan bab utama yang keliru, bab utama ikut diperbaiki dan ikut diterbitkan ulang.
 - Jam dalam satu adegan dibaca berurutan: tokoh yang datang "pukul sebelas lewat empat puluh" tidak boleh disusul
   tokoh lain "pukul setengah dua belas".
+- Pengetahuan narator ikut dicek, bukan hanya tanggal. Rahasia yang baru diakui tokoh di bab 32 tidak boleh sudah
+  diketahui narator di bab 2. Untuk setiap benda atau rahasia penting (jam tangan, surat, utang), grep semua
+  kemunculannya dan susun urutan: kapan terjadi, kapan narator tahu, dari siapa.
 
 ## 4. Alur kerja per bab
 

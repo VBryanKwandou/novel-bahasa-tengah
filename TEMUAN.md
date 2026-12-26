@@ -4,6 +4,10 @@ Catatan yang mengubah aturan skill. Yang terbaru di atas.
 
 ## 2026-12-27
 
+- Pembacaan ulang bab 2 Garam menemukan tabrakan pengetahuan: Noé "pernah melihat" Julien menjual jam tangan Ayah
+  pada umur 19 untuk utang poker. Bab 32, 43, dan 50 menetapkan jam itu dijual tahun 2023, judinya baru mulai 2022,
+  dan Noé dibohongi bahwa jam itu hilang di loker sampai Julien mengaku di bab 32. Tidak ada alat yang menangkapnya,
+  karena tanggalnya tidak tertulis di bab 2. Kalimatnya diganti dengan barang lain yang memang ia lihat dijual.
 - Perbandingan tidak seragam: Ubin 52 kali "lebih ... daripada" dan 6 kali "lebih ... dari", Garam 64 dan 13. Editor
   yang mencoret "sama" dan "pas" akan mencoret "lebih tinggi dariku" juga. Semua 19 tempat diganti "daripada", dan
   cek.py kini menandai BANDING.
