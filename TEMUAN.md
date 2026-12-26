@@ -4,6 +4,13 @@ Catatan yang mengubah aturan skill. Yang terbaru di atas.
 
 ## 2026-12-27
 
+- Membaca ulang bab 1 sampai 5 kedua novel menemukan dua tabrakan kecil lain yang tak tertangkap alat. Di Garam 4,
+  Rocco "wali baptis anak sulung", sedangkan bab 26 dan 27 menulis "ayah baptis" di pembaptisan anak bungsu. Di Ubin
+  2, Rui berkata Padre Venâncio menunjukkan dinding kepada polisi tanggal 9, padahal buku harian Venâncio di bab 5
+  mencatat ia tidak ada di kapel hari itu. Keduanya diselaraskan ke bab yang lebih rinci.
+- Teks tertulis (DM, daftar di balik struk, catatan di aplikasi, kalimat yang dihafalkan) di bab awal masih berupa
+  paragraf biasa, padahal bab lain memakai `<em>`. Pembaca jadi ragu mana yang narasi dan mana yang tulisan. Sebelas
+  baris di Ubin 3, 4, dan 8 serta Garam 2, 4, dan 5 kini miring.
 - Aturan "dia di dialog, ia di narasi" ternyata masih bocor di 79 tempat (Ubin 11 bab, Garam 10 bab), sering di
   paragraf yang sama dengan "ia": "Rui Pestana. Ia tidak tahu pasti, tetapi curiga: dia datang membawa denah".
   Penyebabnya penulisan ulang per kalimat. Semua diganti "ia", kecuali posisi objek ("aku ingin dia mengirimnya"),
