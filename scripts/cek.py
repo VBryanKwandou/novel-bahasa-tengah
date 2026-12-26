@@ -8,6 +8,8 @@ PENGHUBUNG (sama/pas/terus/tapi/kasih/bilang menumpuk). Keluar dengan kode 1 kal
 warung, rupiah, sapaan pak/bu/mas/mbak, dan sebagainya).
 KAPITAL: kata kekerabatan (Nenek, Kakek, Ayah, Ibu, Paman, Bibi) yang di novel ini dipakai sebagai nama
 (kapital di tengah kalimat minimal 5 kali) tetapi di narasi masih ditulis kecil sebagai acuan ("flat nenek").
+DIA-NARASI: "dia" sebagai subjek di narasi (di luar dialog dan <em>); narasi memakai "ia". Posisi objek, sesudah
+preposisi, dan kalimat celah ("dia yang ...") tidak ditandai.
 BANDING: perbandingan "lebih tinggi dari(ku)" yang seharusnya "daripada" (PUEBI). "lebih dari dua" dan "lebih jauh
 dari rumah" tidak ditandai.
 """
@@ -41,6 +43,22 @@ for _l in (_csv.read_text(encoding="utf-8").splitlines()[1:] if _csv.exists() el
     _a, _b, _c = _l.split(";", 2)
     if _a != _b: BAKU[_a] = _b
 TANAH_LIAT = re.compile(r"\btanah\s+liat\w*", re.I)
+_PRED = r"(?:me\w+|ber\w+|ter\w+|di\w{3,}|tahu|ingin|mau|bisa|dapat|akan|sudah|telah|tidak|tak|masih|hanya|pernah|sedang|baru|kembali|pergi|datang|pulang|duduk|berdiri|diam|lupa|ingat|suka|sadar|harus|perlu|boleh|juga|pun|selalu|sering|langsung|lalu|segera|mulai|tetap|memang|bahkan|lebih)\b"
+_KONJ = r"(?:dan|tetapi|lalu|kemudian|karena|ketika|saat|sementara|bahwa|kalau|jika|sebelum|setelah|sesudah|sampai|seolah|seakan|meskipun|walaupun|sehingga|supaya|agar|begitu|waktu|selama|sejak|hingga|namun|bila|apabila|atau)"
+_OBJ = re.compile(r"\b(?:kepada|dengan|untuk|dari|pada|oleh|tentang|bersama|daripada|antara|ke|di|bagi|terhadap|atas|tanpa|melihat|memandang|menatap|mengenal|memeluk|mencium|menunggu|membantu|mengikuti|memanggil|menyuruh|meninggalkan|membiarkan|mendengar|menyentuh|mengajak|menolong|membawa|mengantar|menemani|mendorong|menarik|memberi|memukul|menyayangi|mencintai|membenci|merindukan|mempercayai|percaya|mengira|menganggap|bukan|selain|seperti|ketimbang|adalah|ialah|yaitu|ingin|\w*rasakan|melainkan)\s+$", re.I)
+
+def dia_narasi(teks):
+    t = re.sub(r"<em>.*?</em>", "", teks, flags=re.S)
+    t = re.sub(r'"[^"]*"', '""', t)
+    out = []
+    for m in re.finditer(r"\b[Dd]ia\b(?!lah)", t):
+        pre = t[max(0, m.start() - 25):m.start()]; post = t[m.end():m.end() + 30]
+        if _OBJ.search(pre) or re.match(r"\s+(?:yang|di)\b|[.?!]", post):
+            continue
+        if re.search(r"(?:^|[.,;:!?\"]\s*|\b" + _KONJ + r"\s)$", pre, re.I) or re.match(r"\s+" + _PRED, post):
+            out.append((pre[-15:] + m.group(0) + post[:12]).replace("\n", " "))
+    return out
+
 BANDING = re.compile(r"\blebih (?!jauh\b)[a-z]+ dari(?:ku|mu|nya)?\b")
 KERABAT = ("nenek", "kakek", "ayah", "ibu", "paman", "bibi")
 SKIP_SEBELUM = set("seorang sang para si punya atau dan sebagai satu dua tiga empat lima enam tujuh delapan sembilan sepuluh beberapa banyak semua setiap tiap pihak selalu untuk seperti bak mirip perempuan nama".split())
@@ -90,6 +108,7 @@ for f in sorted(B.glob("[0-9]*.txt")):
     dial = " ".join(re.findall(r'"([^"]*)"', body))
     if m := re.findall(r"(mengapa|apakah)", dial, re.I): p.append(f"DIALOG-KAKU {len(m)} (kenapa; buang apakah)")
     if m := re.findall(r"bilang", narr, re.I): p.append(f"BILANG-NARASI {len(m)} (di luar dialog pakai berkata)")
+    if m := dia_narasi(L[1] if len(L) > 1 else ""): p.append(f"DIA-NARASI {len(m)} {m[:3]} (narasi memakai ia)")
     if m := BANDING.findall(body): p.append(f"BANDING {len(m)} (lebih ... daripada, bukan dari)")
     if m := kapital_kecil(narr): p.append(f"KAPITAL {len(m)} {m[:3]} (kata kekerabatan sebagai acuan ditulis kapital, PUEBI)")
     if m := SLOP_ID.findall(body): p.append(f"SLOP {sorted(set(x.lower() for x in m))[:5]}")

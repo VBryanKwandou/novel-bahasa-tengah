@@ -4,6 +4,10 @@ Catatan yang mengubah aturan skill. Yang terbaru di atas.
 
 ## 2026-12-27
 
+- Aturan "dia di dialog, ia di narasi" ternyata masih bocor di 79 tempat (Ubin 11 bab, Garam 10 bab), sering di
+  paragraf yang sama dengan "ia": "Rui Pestana. Ia tidak tahu pasti, tetapi curiga: dia datang membawa denah".
+  Penyebabnya penulisan ulang per kalimat. Semua diganti "ia", kecuali posisi objek ("aku ingin dia mengirimnya"),
+  sesudah kata kerja persepsi ("kurasakan dia berdiri"), dan kalimat celah. cek.py kini menandai DIA-NARASI.
 - Pembacaan ulang bab 2 Garam menemukan tabrakan pengetahuan: Noé "pernah melihat" Julien menjual jam tangan Ayah
   pada umur 19 untuk utang poker. Bab 32, 43, dan 50 menetapkan jam itu dijual tahun 2023, judinya baru mulai 2022,
   dan Noé dibohongi bahwa jam itu hilang di loker sampai Julien mengaku di bab 32. Tidak ada alat yang menangkapnya,

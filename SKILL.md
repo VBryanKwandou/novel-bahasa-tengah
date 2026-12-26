@@ -22,6 +22,7 @@ Seperti novel populer yang rapi: kosakata sehari-hari yang dipahami pembaca dari
 | sesungguhnya | sebenarnya |
 | telah (berulang) | sudah |
 | ia di dalam dialog | dia di dialog; ia tetap di narasi |
+| dia sebagai subjek di narasi | ia ("Setelah aku selesai, ia memandang ke luar jendela"); dia tetap di posisi objek, sesudah preposisi, dan kalimat celah ("dia yang menciumku"). cek.py menandai DIA-NARASI |
 
 | Hindari (gaul/Jakarta) | Pakai |
 |---|---|
