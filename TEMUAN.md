@@ -2,9 +2,62 @@
 
 Catatan yang mengubah aturan skill. Yang terbaru di atas.
 
+## 2026-12-26
+
+- Putaran kedua: bab 001 sampai 050 di kedua novel kini lolos cek.py, lint.py novel, dan ritme.py tanpa satu pun nilai
+  di atas batas keras. Yang tersisa hanya "tidak" di dialog (tidakD), batas lunak, karena tokoh yang berbicara memang
+  memakai "tidak".
+- Bab ekstra (041 sampai 050) ditulis ulang utuh dengan narator masing-masing. Saat dibaca berdampingan dengan bab
+  utama, ditemukan tabrakan fakta yang lolos dari semua alat: tempat bom meledak, hari dalam seminggu (15 Oktober 2015
+  hari Kamis, bukan Rabu), umur tokoh pada tahun tertentu, jam kedatangan, umur saat belajar menyetir, kata terakhir
+  tokoh yang meninggal, dan jam yang mundur di dalam satu adegan. Tiga bab utama ikut diperbaiki. Aturan baru di
+  SKILL.md bagian 3, "Kesinambungan".
+- Lint novel lebih ketat daripada cek.py: "kasih" di dalam "terima kasih", "bilang" di dialog, "terus-menerus", kata
+  berawal ng/ny di luar daftar izin ("nyaring", "nyalakan", "nyanyianku"), dan "-nya" sesudah tanda hubung ("AC-nya").
+  Penggantinya: kata asing tokoh (Merci, Obrigado/Obrigada), berkata/menyuruh/mengaku, tanpa henti, melengking,
+  hidupkan, buku nyanyian, "pendingin udara yang rusak". "Kubilang" lolos dari lint karena batas kata `\b`; dicari
+  dengan tangan dan diganti "Kujawab", "Kularang", "Kujelaskan".
+- Salah positif ritme.py: "tahun lalu" dihitung sebagai "lalu", "kata lain" dan "satu kata" dihitung sebagai tag, tag di
+  belakang dialog dihitung sebagai kalimat pendek. Dicatat di SKILL.md bagian 2; skrip tidak diubah supaya angka tetap
+  sebanding dengan korpus.
+- Cuplikan bab: 34 cuplikan lama di luar 240 sampai 270 karakter (yang terpendek 58), 10 belum ada, dan beberapa tidak
+  lagi cocok dengan bab yang sudah ditulis ulang. Ke-44 cuplikan itu ditulis ulang, orang ketiga, hanya dengan fakta
+  dari bab terbaru.
+  Aturan di SKILL.md bagian 5.
+- scripts/batas.json disamakan dengan BATAS di ritme.py ("seperti" 5,0, p90 subset orang pertama).
+- Kerja paralel di agen utama, tanpa agen latar: antrean terbit berjalan di latar sementara bab berikutnya ditulis,
+  sekitar 20 bab per putaran. Verifikasi halaman publik hanya lewat DOM di browser, tanpa API situs.
+
+## 2026-12-23
+
+- Koreksi: transkrip siaran kurator untuk *Garam dan Mesiu* menyebut nilai **1/10**, sama dengan *Ubin Biru*. Catatan
+  lama menulis 3/10. Pujian tetap sama: ketegangan dari detail kecil dan POV orang pertama yang hidup.
+- Korpus browser: 171 novel populer (100 karya gratis KaryaKarsa, 71 cerita Wattpad, 524 ribu kata, 31 orang pertama),
+  dibaca halaman demi halaman lewat browser yang login, tanpa API situs. Rincian dan tabel: references/riset-korpus-browser.md.
+- Wattpad menampilkan pemeriksaan "Mari kita konfirmasikan bahwa Anda adalah manusia" setelah sekitar 70 cerita dengan
+  empat tab bersamaan. Pembacaan dihentikan dan pemeriksaan tidak dilewati, supaya akun penerbit tidak terkena. Target
+  500 tidak tercapai; batas dihitung dari 171 novel.
+- Dua kesalahan alat pengumpul: (1) bahasa cerita Wattpad ditebak dari halaman cerita yang memuat rekomendasi berbahasa
+  Inggris, sehingga 31 cerita Indonesia ditolak; kini bahasa ditentukan dari teks bab. (2) Jeda 4,5 detik sebelum membaca
+  bab terlalu pendek: 240 kunjungan membaca 0 kata. Kini skrip menunggu sampai paragraf tampil.
+- Kata lisan di narasi kedua novel sudah di bawah median korpus. Pemeriksaan konteks tidak menemukan lagi sama/pas/terus/
+  kasih dalam arti lisan; angka besar di lint.py (sama 98 di Garam, 154 di Ubin) ternyata pemakaian sah: "yang sama",
+  "sama sekali", "sama dengan", "terima kasih", "terus" + kata kerja, "pas" = cocok.
+- Yang tertinggal adalah kebiasaan ritme dari penulisan ulang November, jauh di atas median korpus: "lalu" 7,5 per 1.000
+  kata narasi (median 2,0; pengganti "terus" yang dipakai berlebihan), tag kata/kataku 9,8 dan 7,4 (median 1,4),
+  "seperti" 6,6 dan 5,4 (median 3,0), kalimat narasi 6 kata atau kurang 46 dan 35 persen (median 28), kalimat berawal Aku
+  20 persen di Garam (median orang pertama 10), dan "tak" tidak pernah dipakai (median 3,9).
+- Dialog: "Anda" di Ubin 6,1 per 1.000 kata dialog, di atas p90 korpus (3,6). Sapaan hormat lebih wajar memakai gelar
+  yang sudah dipakai tokoh (Padre, Dona Teresa, Senhor Pestana, Mademoiselle, Capitaine). Aturan di SKILL.md bagian 1.
+- Alat baru scripts/ritme.py: angka per bab terhadap batas korpus dan nomor baris tiap deret kalimat pendek, deret Aku,
+  tag, "lalu", "seperti", serta kata lisan menurut konteks. Potongan di dalam paragraf miring (dokumen, surat, laporan
+  polisi), inisial ("J. Lobo"), dan sisa tag dialog ("kata Teresa.") tidak dihitung sebagai kalimat pendek.
+- Putaran ritme kedua novel dikerjakan per bab oleh delapan agen paralel dengan satu brief bersama dan file progres per
+  rentang; bab 041 sampai 050 di kedua novel adalah ekstra dengan narator tokoh lain, jadi suara tiap ekstra dijaga.
+
 ## 2026-11-25
 
-- Transkrip siaran kurator untuk *Garam dan Mesiu* (3/10): yang dipuji adalah ketegangan dari detail kecil dan POV
+- Transkrip siaran kurator untuk *Garam dan Mesiu* (1/10; catatan ini dulu menulis 3/10, dikoreksi 2026-12-23): yang dipuji adalah ketegangan dari detail kecil dan POV
   orang pertama yang hidup. Itu harus dipertahankan saat menulis ulang. Kurator tersandung nama tokoh saat membacakan
   sinopsis ("kenapa nama tokohnya susah banget") dan salah sebut Noémie menjadi Naomi.
 - Dataset prodhokter/dataset-kbbi-indonesia (1.453 pasangan) diuji pada 100 bab: banyak salah positif (surat→surah,
@@ -18,7 +71,7 @@ Catatan yang mengubah aturan skill. Yang terbaru di atas.
 - Kata kerja lisan berakhiran -in (diserahin, dilapisin, nungguin) dan "nunggu", "duluan" lolos dari daftar lama.
   Ditambahkan ke cek.py dan pemeriksa di landing page.
 - Kurator menilai *Ubin Biru dari Ribeira* 1/10: bahasa percakapan Jakarta, kalimat pendek terpotong, hubungan
-  antarkalimat tidak jelas. *Garam dan Mesiu* 3/10: ketegangan dan POV orang pertama berhasil, tetapi "sama", "pas",
+  antarkalimat tidak jelas. *Garam dan Mesiu* 1/10 (dikoreksi dari 3/10): ketegangan dan POV orang pertama berhasil, tetapi "sama", "pas",
   "terus", "nyopotnya" terlalu lisan. Dasar aturan §1 dan §2.
 - Pengguna menolak dua ujung: bahasa baku kaku (tatkala, engkau, menyantap, sesungguhnya, "telah" berulang) dan
   bahasa gaul. Lahirlah register "bahasa tengah".

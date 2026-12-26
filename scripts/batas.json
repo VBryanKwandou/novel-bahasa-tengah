@@ -1,0 +1,25 @@
+{
+ "korpus": "171 novel (100 KaryaKarsa, 71 Wattpad, 31 orang pertama), 2026-12-23",
+ "batas": {
+  "seperti": 5.0,
+  "lalu": 4.1,
+  "tag": 4.1,
+  "tidakN": 17.5,
+  "pendek": 35.0,
+  "deret3": 2.7,
+  "awalAku": 20.6,
+  "akuruntun": 3.0,
+  "anda": 3.6,
+  "tidakD": 25.9
+ },
+ "target": {
+  "seperti": 3.0,
+  "lalu": 2.0,
+  "tag": 1.4,
+  "pendek": 28.0,
+  "deret3": 0.8,
+  "awalAku": 10.3,
+  "akuruntun": 0.0
+ },
+ "catatan": "Sama dengan BATAS di ritme.py. seperti 5,0 = p90 subset orang pertama (p90 semua novel 5,6); pendek 35,0 sengaja di bawah p90 (47,8) karena keluhan kurator."
+}

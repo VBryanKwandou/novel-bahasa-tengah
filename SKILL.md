@@ -1,6 +1,6 @@
 ---
 name: novel-bahasa-tengah
-description: Menulis dan menulis ulang bab novel berbahasa Indonesia untuk Wattpad/KaryaKarsa dalam "bahasa tengah" (tidak baku kaku, tidak gaul), lalu lint dan terbitkan ulang. Gabungan skill lugas (pola tulisan AI, struktur), auditor-bahasa-novel-indonesia (PUEBI, pilihan kata, ketegangan, POV), pedoman novel Bryan Kwandou, dan alur terbit KaryaKarsa. Pakai saat diminta menulis bab baru, memperbaiki bahasa bab, menaikkan nilai kurator, atau mengaudit novel Indonesia.
+description: Menulis dan menulis ulang bab novel berbahasa Indonesia untuk Wattpad/KaryaKarsa dalam "bahasa tengah" (tidak baku kaku, tidak gaul), mengukur ritme bab terhadap korpus novel populer, lalu lint dan terbitkan ulang. Gabungan skill lugas (pola tulisan AI, struktur), auditor-bahasa-novel-indonesia (PUEBI, pilihan kata, ketegangan, POV), pedoman novel Bryan Kwandou, dan alur terbit KaryaKarsa. Pakai saat diminta menulis bab baru, memperbaiki bahasa bab, menaikkan nilai kurator, atau mengaudit novel Indonesia.
 ---
 
 # Novel bahasa tengah
@@ -21,24 +21,35 @@ Seperti novel populer yang rapi: kosakata sehari-hari yang dipahami pembaca dari
 | menyantap, bersantap | makan |
 | sesungguhnya | sebenarnya |
 | telah (berulang) | sudah |
-| ia (di semua tempat) | dia dan ia bergantian |
+| ia di dalam dialog | dia di dialog; ia tetap di narasi |
 
 | Hindari (gaul/Jakarta) | Pakai |
 |---|---|
 | nggak/enggak/gak | tidak, tak |
 | udah, banget, kayak, aja, doang | sudah, sekali/sangat, seperti, saja, hanya |
 | gitu/gini/gimana, emang | begitu/begini/bagaimana, memang |
-| bikin, kelar, ngapain, bilang, ngomong | membuat, selesai, untuk apa, berkata/bilang (dialog boleh), bicara |
+| bikin, kelar, ngapain, bilang, ngomong | membuat, selesai, untuk apa, berkata/menyuruh/mengaku/menjawab, bicara |
 | ngerti, mikir, inget, seneng, capek | mengerti, berpikir, ingat, senang, lelah |
 | kasih, abis, dateng, liat, ketemu, nemu, nyari | memberi, habis/setelah, datang, lihat, bertemu, menemukan, mencari |
 | cuma, bareng, gede, bener/beneran, barusan, bego | hanya, bersama, besar, benar/sungguh, baru saja, bodoh |
 | sama (dan), pas (saat), terus (lalu) | dan/dengan, saat, lalu |
 | ng-/ny-/-in lisan (ngitung, nyopot, bersihin) | menghitung, melepas, membersihkan |
-| sih, dong, deh, kok, nih, tuh | buang; "kan", "ya", "tak" boleh di dialog |
+| sih, dong, deh, kok, nih, tuh, kan | buang; "ya" dan "tak" boleh di dialog |
 
 Dialog: santai tetapi bersih. "Kamu sudah makan?" "Jangan begitu." "Aku tidak tahu."
 Di dialog pakai "kenapa", bukan "mengapa"; buang "Apakah" di awal pertanyaan ("Dia pernah ke sini?"). "Saya/Anda" hanya
-kepada orang yang dihormati atau asing (Senhora, polisi, dokter). Data 29 novel populer: references/riset-29-novel.md.
+kepada orang yang dihormati atau asing (Senhora, polisi, dokter). Sapaan hormat lebih wajar ditulis dengan gelar yang
+sudah dipakai tokoh itu daripada "Anda": "Padre sudah melapor kepada uskup?", "Dona Teresa mau teh?", "Mademoiselle
+boleh pulang." Di korpus, median "Anda" 0 per 1.000 kata dialog. Data 29 novel populer: references/riset-29-novel.md.
+
+| Latar | Sapaan pengganti "Anda" | Pengganti "terima kasih" |
+|---|---|---|
+| Portugis | Senhor, Senhora, Dona, Padre | Obrigado (penutur laki-laki), Obrigada (perempuan); di narasi `<em>obrigado</em>` |
+| Prancis | Madame, Mademoiselle, Commandant, Capitaine | Merci; "Jangan berterima kasih" menjadi "Simpan merci Madame untuk jaksa" |
+
+Tokoh yang akrab, atau yang sengaja merendahkan lawan bicaranya, memakai "kamu". Lint novel menandai "kasih" di dalam
+"terima kasih" dan "bilang" di dialog, jadi keduanya diganti, bukan dibiarkan sebagai sisa sah. Catatan, SMS, surat,
+buku besar, dan frasa asing ditulis miring dengan `<em>`.
 
 Daftar padanan lengkap dan checklist narasi: references/pilihan-kata-literer.md dan references/checklist-narasi.md (tanda (K) = terlalu kaku untuk register ini).
 
@@ -51,6 +62,31 @@ Daftar padanan lengkap dan checklist narasi: references/pilihan-kata-literer.md 
 - Pola AI dari lugas tetap dibuang: penjelasan ulang yang baru dibaca, daftar tiga simetris, akhir yang merangkum,
   frasa "menggantung di udara", "waktu seakan berhenti", "tanpa sadar menahan napas".
 
+### Ritme terukur
+
+Setelah kata lisan bersih, yang tertinggal adalah kebiasaan ritme dari penulisan ulang. Angka dari korpus novel populer
+yang dibaca lewat browser (references/riset-korpus-browser.md). Periksa dengan
+`python scripts/ritme.py FOLDER_BAB NNN NNN --rinci`: angka per bab (">" = di atas p90 korpus) dan nomor baris setiap
+deret kalimat pendek, deret Aku, tag, "lalu", dan "seperti".
+
+| Kebiasaan | Target per bab (sekitar 1.500 kata narasi) | Cara memperbaiki |
+|---|---|---|
+| "lalu" | paling banyak 4 | hapus bila urutan sudah jelas, pakai koma atau "dan", sesekali "kemudian" atau "setelah itu" |
+| tag kata/katanya/kataku | paling banyak 4 | hapus bila pembicara jelas dari giliran bicara, atau ganti dengan gerakan si pembicara |
+| "seperti" | paling banyak 5 | simpan perbandingan yang konkret dan segar, buang yang klise atau dobel |
+| kalimat narasi 6 kata atau kurang | 30 persen atau kurang | rangkai dengan penghubung; potongan hanya di puncak ketegangan; teks dokumen dibiarkan |
+| kalimat berawal Aku | 15 persen atau kurang, tidak 3 beruntun | mulai dari waktu, tempat, benda, tokoh lain, atau pakai bentuk kutulis/kuambil |
+| "tak" | sekitar 1 untuk setiap 3 atau 4 "tidak" | "tak lama", "tak ada", "aku tak tahu" |
+| "tidak" di narasi | paling banyak 17,5 per 1.000 kata | sebagian jadi "tak", atau kalimat positif ("membisu", "tetap di tempat") |
+
+Memindahkan kebiasaan tidak dihitung sebagai perbaikan: "lalu" yang diganti semuanya dengan "kemudian" tetap terbaca
+mekanis.
+
+Penghitung ritme membaca kata, bukan makna. "tahun lalu" ikut dihitung sebagai "lalu" (pakai "silam" atau
+"sebelumnya"), "kata lain" dan "satu kata" ikut dihitung sebagai tag, dan tag yang menempel di belakang dialog ("ucapku.")
+dihitung sebagai kalimat pendek. Batas pendek dihitung dari kalimat 6 kata atau kurang, jadi kalimat pendek yang
+dipertahankan cukup diberi satu keterangan tempat atau cara.
+
 ## 3. Isi dan larangan tetap
 
 1. Plot, urutan adegan, nama, angka, tanggal, dialog, akhir bab tidak berubah. Tidak ada fakta atau tokoh baru.
@@ -58,22 +94,49 @@ Daftar padanan lengkap dan checklist narasi: references/pilihan-kata-literer.md 
 3. Minimal 1.500 kata per bab di luar judul. Baris pertama file = judul. Tag `<em>` dipertahankan.
 4. Adegan ranjang kiasan. Kekerasan boleh di halaman, tanpa detail cara membunuh atau dosis obat.
 
+### Kesinambungan
+
+Bab ekstra (narator tokoh lain) mengulang peristiwa bab utama dari mata lain, dan di situlah fakta paling sering
+bertabrakan. Sebelum menulis ulang ekstra, cari (grep) nama tempat, jam, umur, dan kalimat terakhir tokoh di bab utama.
+
+- Hari dalam seminggu dicek dengan Python (`datetime.date(2015,10,15).strftime('%A')`), bukan ditebak.
+- Umur dihitung dari satu tahun acuan yang sudah tertulis (tahun lahir, umur pada tahun tertentu) untuk setiap tokoh.
+- Kalau ekstra yang benar dan bab utama yang keliru, bab utama ikut diperbaiki dan ikut diterbitkan ulang.
+- Jam dalam satu adegan dibaca berurutan: tokoh yang datang "pukul sebelas lewat empat puluh" tidak boleh disusul
+  tokoh lain "pukul setengah dua belas".
+
 ## 4. Alur kerja per bab
 
 1. Baca bab utuh. Catat fakta: nama, angka, urutan adegan, kalimat akhir.
 2. Tulis ulang seluruh bab sekaligus (bukan cari-ganti kata), mengikuti §1 dan §2.
-3. Simpan, jalankan `python scripts/cek.py FOLDER_BAB NNN NNN` (skrip skill ini) dan `python lint.py NNN NNN` di folder
-   novel kalau ada (lint novel juga memeriksa unsur Indonesia). Target: tanpa KATA/DASH/AI/KAKU, LISAN 0, PENGHUBUNG
-   wajar (sisa sah: "sama" = serupa, "terus" = terus-menerus, "pas" = cocok, "bilang" di dialog). "tanah liat" bukan lisan.
+3. Simpan, jalankan `python scripts/cek.py FOLDER_BAB NNN NNN` (skrip skill ini), `python scripts/ritme.py FOLDER_BAB
+   NNN NNN`, dan `python lint.py NNN NNN` di folder novel kalau ada (lint novel juga memeriksa unsur Indonesia). Target:
+   tanpa KATA/DASH/AI/KAKU, LISAN 0, PENGHUBUNG wajar (sisa sah: "sama" = serupa, "terus" = terus-menerus, "pas" =
+   cocok, "bilang" di dialog), dan tanpa ">" di ritme.py kecuali ada alasan yang dicatat. "tanah liat" bukan lisan.
+   Untuk novel panjang, kerjakan per bab berurutan dan catat satu baris per bab di file progres (sebelum, sesudah,
+   catatan), supaya pekerjaan bisa dilanjutkan kalau terhenti.
    Temuan baru (kata lolos, salah positif, keluhan kurator) dicatat di TEMUAN.md dan daftar di §1 serta cek.py diperbarui.
 4. Kalau drive E penuh (cek `(Get-PSDrive E).Free`), tulis dulu ke scratchpad di C:, lint di sana, lalu salin dan `cmp`.
-5. Jangan menyerahkan ke agen latar kalau pengguna minta kerja di agen utama.
+5. Jangan menyerahkan ke agen latar kalau pengguna minta kerja di agen utama. Kerja paralel tetap bisa dilakukan di
+   agen utama: perintah latar (antrean terbit), beberapa panggilan alat sekaligus, dan sekitar 20 bab per putaran.
 
 ## 5. Terbit ulang ke KaryaKarsa
 
-Browser Antigravity CDP 9223 (lihat memori). Dari C:\Users\arche\.higgsfield:
-`bash kk/g/rungantiisi.sh garam|ubin DARI SAMPAI` (peta post di kk/g/peta.txt, log kk/g/gantiisi.log).
-Gambar lama dipertahankan. Harga: bab 1 sampai 15 Gratis, 16+ Rp 3.000.
+Browser Antigravity CDP 9223 (lihat memori). Semua lewat halaman situs di browser yang login, tanpa API KaryaKarsa.
+Dari C:\Users\arche\.higgsfield, tambahkan baris `NOVEL NNN` ke kk/g/antre.txt; pekerja kk/g/antre.sh yang berjalan
+di latar memanggil terbit1.sh untuk setiap baris (peta post di kk/g/peta.txt). Satu pekerja saja; baris STOP
+menghentikannya. Setelah terbit, cekpublik.js membaca halaman publik dan mencatat `COCOK` (judul, cuplikan, jumlah
+paragraf) atau `BEDA` di kk/g/terbit-ritme.log. Baris tanpa hasil diperiksa ulang dengan kk/g/verifikasi.sh.
+Gambar lama dipertahankan. Harga: bab 1 sampai 15 Gratis, 16+ berbayar.
+
+### Cuplikan
+
+Setiap bab punya satu baris `NNN|teks` di kk/g/cuplikan-NOVEL-baru.txt; terbit gagal kalau barisnya tidak ada.
+
+- Panjang 240 sampai 270 karakter (diukur dengan `len()` Python).
+- Orang ketiga, walaupun babnya orang pertama. Nama tokoh ditulis lengkap sekali.
+- Hanya fakta yang ada di bab versi terbaru. Setelah bab ditulis ulang, cuplikannya dibaca ulang terhadap isi baru.
+- Tidak membuka akhir bab; cukup sampai pertanyaan yang membuat pembaca membuka bab.
 
 ## 6. Audit dan nilai (bila diminta)
 
@@ -94,7 +157,7 @@ Kurator membaca sinopsis dengan suara keras. Sinopsis harus enak diucapkan: nama
 
 ## 8. Sumber
 
-lugas (bryankwandou/lugas), auditor-bahasa-novel-indonesia (dari pengguna), leemain88/novel-skills (MIT, pilar kurasi),
+lugas (skill pribadi penulis, belum publik), auditor-bahasa-novel-indonesia (dari pengguna), leemain88/novel-skills (MIT, pilar kurasi),
 prodhokter/dataset-kbbi-indonesia (MIT, dipakai sebagian setelah diverifikasi: data/baku-terpilih.csv). Pembanding yang
 dibaca: alvinindra/bahasa-skills, fathurwithyou/indonesia-eyd-writing-skill, barkahss/simple-indonesia,
 nozomicreative/lancar-indonesia. Tidak satu pun menangani ragam cakapan fiksi (sama, pas, terus, nyopotnya); aturan itu
@@ -102,3 +165,6 @@ ditulis sendiri di §1.
 Ditambahkan 2026-11-26: RamaAditya49/tutur (tutur-humanizer: register baku-santai, bukan gaul, bukan birokratis),
 pataanggs/indonesian-writing-skills (frasa-terlarang.md: "hiruk pikuk", paralelisme negatif, klausa ekor, kosakata slop;
 dipakai sebagai pola SLOP di cek.py), ardianryan/eyd-v (EYD V terstruktur, rujukan ejaan).
+Ditambahkan 2026-12-23: korpus 171 novel populer (100 karya gratis KaryaKarsa, 71 cerita Wattpad) yang dibaca lewat
+browser halaman demi halaman, tanpa API situs. Wattpad menghentikan pembacaan dengan pemeriksaan "bukan bot" setelah 71
+cerita; pemeriksaan itu tidak dilewati. Dasar batas scripts/ritme.py: references/riset-korpus-browser.md.
