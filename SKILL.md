@@ -127,7 +127,7 @@ bertabrakan. Sebelum menulis ulang ekstra, cari (grep) nama tempat, jam, umur, d
 2. Tulis ulang seluruh bab sekaligus (bukan cari-ganti kata), mengikuti §1 dan §2.
 3. Simpan, jalankan `python scripts/cek.py FOLDER_BAB NNN NNN` (skrip skill ini), `python scripts/ritme.py FOLDER_BAB
    NNN NNN`, dan `python lint.py NNN NNN` di folder novel kalau ada (lint novel juga memeriksa unsur Indonesia). Target:
-   tanpa KATA/DASH/AI/KAKU, LISAN 0, PENGHUBUNG wajar (sisa sah: "sama" = serupa, "terus" = terus-menerus, "pas" =
+   tanpa KATA/DASH/AI/KAKU/KAPITAL/BANDING/DIA-NARASI, LISAN 0, PENGHUBUNG wajar (sisa sah: "sama" = serupa, "terus" = terus-menerus, "pas" =
    cocok, "bilang" di dialog), dan tanpa ">" di ritme.py kecuali ada alasan yang dicatat. "tanah liat" bukan lisan.
    Untuk novel panjang, kerjakan per bab berurutan dan catat satu baris per bab di file progres (sebelum, sesudah,
    catatan), supaya pekerjaan bisa dilanjutkan kalau terhenti.

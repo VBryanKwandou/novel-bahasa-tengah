@@ -10,7 +10,8 @@ korpus 171 novel populer Wattpad dan KaryaKarsa yang dibaca lewat browser. Isiny
 
 - `SKILL.md`: register, daftar kata yang dihindari dan penggantinya, aturan kalimat, target ritme, alur kerja per bab.
 - `scripts/cek.py`: pemeriksa bab. Menandai kata lisan, kata kaku, "telah" berulang, penghubung lisan yang menumpuk,
-  tanda pisah panjang, frasa khas tulisan mesin, dan bab di bawah batas kata.
+  tanda pisah panjang, frasa khas tulisan mesin, bab di bawah batas kata, "dia" sebagai subjek di narasi (DIA-NARASI),
+  perbandingan "lebih ... dari" (BANDING), dan kapital kata kekerabatan yang tidak seragam (KAPITAL).
 - `scripts/ritme.py`: mengukur bab terhadap korpus ("lalu", tag kata/kataku, "seperti", kalimat pendek, kalimat
   berawal Aku, "tidak/tak", "Anda") dan dengan `--rinci` menunjukkan nomor baris yang perlu dirangkai.
 - `references/`: riset korpus browser, riset 29 novel, daftar pilihan kata literer, dan checklist narasi.
