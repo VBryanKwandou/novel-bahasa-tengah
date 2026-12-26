@@ -4,6 +4,9 @@ Catatan yang mengubah aturan skill. Yang terbaru di atas.
 
 ## 2026-12-27
 
+- Perbandingan tidak seragam: Ubin 52 kali "lebih ... daripada" dan 6 kali "lebih ... dari", Garam 64 dan 13. Editor
+  yang mencoret "sama" dan "pas" akan mencoret "lebih tinggi dariku" juga. Semua 19 tempat diganti "daripada", dan
+  cek.py kini menandai BANDING.
 - Setelah potongan pendek digabung, muncul masalah sebaliknya. Kedua novel punya 25 kalimat 45 kata ke atas (Ubin
   median 8 kata, p99 35; Garam median 7, p99 31). Delapan di antaranya membingungkan dan dipecah: subjek yang dipisah
   dari predikatnya oleh dua anak kalimat "yang", dua "padahal" dalam satu daftar, keterangan yang menempel ke kata

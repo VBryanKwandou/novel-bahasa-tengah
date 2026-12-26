@@ -8,6 +8,8 @@ PENGHUBUNG (sama/pas/terus/tapi/kasih/bilang menumpuk). Keluar dengan kode 1 kal
 warung, rupiah, sapaan pak/bu/mas/mbak, dan sebagainya).
 KAPITAL: kata kekerabatan (Nenek, Kakek, Ayah, Ibu, Paman, Bibi) yang di novel ini dipakai sebagai nama
 (kapital di tengah kalimat minimal 5 kali) tetapi di narasi masih ditulis kecil sebagai acuan ("flat nenek").
+BANDING: perbandingan "lebih tinggi dari(ku)" yang seharusnya "daripada" (PUEBI). "lebih dari dua" dan "lebih jauh
+dari rumah" tidak ditandai.
 """
 import re, sys
 from pathlib import Path
@@ -39,6 +41,7 @@ for _l in (_csv.read_text(encoding="utf-8").splitlines()[1:] if _csv.exists() el
     _a, _b, _c = _l.split(";", 2)
     if _a != _b: BAKU[_a] = _b
 TANAH_LIAT = re.compile(r"\btanah\s+liat\w*", re.I)
+BANDING = re.compile(r"\blebih (?!jauh\b)[a-z]+ dari(?:ku|mu|nya)?\b")
 KERABAT = ("nenek", "kakek", "ayah", "ibu", "paman", "bibi")
 SKIP_SEBELUM = set("seorang sang para si punya atau dan sebagai satu dua tiga empat lima enam tujuh delapan sembilan sepuluh beberapa banyak semua setiap tiap pihak selalu untuk seperti bak mirip perempuan nama".split())
 SKIP_SESUDAH = set("saya kami kita mereka kamu itu ini lain kandung tiri angkat baptis baptisnya yang di dari dan atau ke tingkat ipar iparnya perempuan jari jarinya".split())
@@ -87,6 +90,7 @@ for f in sorted(B.glob("[0-9]*.txt")):
     dial = " ".join(re.findall(r'"([^"]*)"', body))
     if m := re.findall(r"(mengapa|apakah)", dial, re.I): p.append(f"DIALOG-KAKU {len(m)} (kenapa; buang apakah)")
     if m := re.findall(r"bilang", narr, re.I): p.append(f"BILANG-NARASI {len(m)} (di luar dialog pakai berkata)")
+    if m := BANDING.findall(body): p.append(f"BANDING {len(m)} (lebih ... daripada, bukan dari)")
     if m := kapital_kecil(narr): p.append(f"KAPITAL {len(m)} {m[:3]} (kata kekerabatan sebagai acuan ditulis kapital, PUEBI)")
     if m := SLOP_ID.findall(body): p.append(f"SLOP {sorted(set(x.lower() for x in m))[:5]}")
     ph = PENGHUBUNG.findall(body)

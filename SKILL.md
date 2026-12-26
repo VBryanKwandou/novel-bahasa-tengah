@@ -51,6 +51,9 @@ Tokoh yang akrab, atau yang sengaja merendahkan lawan bicaranya, memakai "kamu".
 "terima kasih" dan "bilang" di dialog, jadi keduanya diganti, bukan dibiarkan sebagai sisa sah. Catatan, SMS, surat,
 buku besar, dan frasa asing ditulis miring dengan `<em>`.
 
+Perbandingan memakai "daripada": "lebih tinggi daripada aku", "lebih kecil daripada biasanya". "Dari" tetap untuk
+jumlah ("lebih dari dua jam") dan tempat ("lebih jauh dari rumah"). cek.py menandai BANDING.
+
 Kata kekerabatan yang dipakai narator sebagai nama atau acuan ditulis kapital di mana pun (PUEBI): "flat Nenek",
 "dapur Nenek", "mewarisinya dari Nenek". Huruf kecil hanya untuk makna umum ("seorang nenek di ranjang sebelah",
 "ibu jari", "ibu-ibu") dan bentuk milik ("nenek saya", "nenek Senhora", "ayah Marta"). Cuplikan berorang ketiga
