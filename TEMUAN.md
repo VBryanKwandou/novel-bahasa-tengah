@@ -2,6 +2,17 @@
 
 Catatan yang mengubah aturan skill. Yang terbaru di atas.
 
+## 2026-12-27
+
+- Kapital kata kekerabatan tidak seragam di Ubin: bab 1 menulis "Flat Nenek", bab 12 sampai 20 menulis "flat nenek",
+  "dapur nenek", "tulisan nenek". Ada 43 tempat di 11 bab. Semua alat lolos karena tidak ada yang memeriksa kapital.
+  Menurut PUEBI, kata kekerabatan yang dipakai sebagai acuan ditulis kapital; makna umum ("seorang nenek", "ibu jari")
+  dan bentuk milik ("nenek saya", "ayah Marta") tetap kecil. Semua tempat diperbaiki, cek.py kini menandai KAPITAL,
+  dan empat cuplikan berorang ketiga diganti ke "neneknya" atau "nenek Leonor".
+- Penyapuan DOM pada 41 bab yang tidak diterbitkan ulang menemukan satu bab (Ubin 8) yang versi terbitnya masih
+  memuat "terima kasih", sedangkan file lokal sudah "obrigado". Perubahan lokal dari putaran lama tidak selalu ikut
+  terbit. Setelah setiap putaran, semua bab disapu dengan cekpublik.js, bukan hanya bab yang baru diterbitkan.
+
 ## 2026-12-26
 
 - Putaran kedua: bab 001 sampai 050 di kedua novel kini lolos cek.py, lint.py novel, dan ritme.py tanpa satu pun nilai

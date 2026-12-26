@@ -6,6 +6,8 @@ LISAN (kata gaul/Jakarta), KAKU (kata arkais/terlalu baku), TELAH (terlalu serin
 PENGHUBUNG (sama/pas/terus/tapi/kasih/bilang menumpuk). Keluar dengan kode 1 kalau ada masalah.
 --latar-asing: novel berlatar luar negeri; tandai juga LOKAL (istilah khas Indonesia: SMA, SD, ojek,
 warung, rupiah, sapaan pak/bu/mas/mbak, dan sebagainya).
+KAPITAL: kata kekerabatan (Nenek, Kakek, Ayah, Ibu, Paman, Bibi) yang di novel ini dipakai sebagai nama
+(kapital di tengah kalimat minimal 5 kali) tetapi di narasi masih ditulis kecil sebagai acuan ("flat nenek").
 """
 import re, sys
 from pathlib import Path
@@ -37,6 +39,26 @@ for _l in (_csv.read_text(encoding="utf-8").splitlines()[1:] if _csv.exists() el
     _a, _b, _c = _l.split(";", 2)
     if _a != _b: BAKU[_a] = _b
 TANAH_LIAT = re.compile(r"\btanah\s+liat\w*", re.I)
+KERABAT = ("nenek", "kakek", "ayah", "ibu", "paman", "bibi")
+SKIP_SEBELUM = set("seorang sang para si punya atau dan sebagai satu dua tiga empat lima enam tujuh delapan sembilan sepuluh beberapa banyak semua setiap tiap pihak selalu untuk seperti bak mirip perempuan nama".split())
+SKIP_SESUDAH = set("saya kami kita mereka kamu itu ini lain kandung tiri angkat baptis baptisnya yang di dari dan atau ke tingkat ipar iparnya perempuan jari jarinya".split())
+_hit = {}
+for _g in B.glob("[0-9]*.txt"):
+    _t = re.sub(r'"[^"]*"', '""', _g.read_text(encoding="utf-8"))
+    for _w in KERABAT:
+        _hit[_w] = _hit.get(_w, 0) + len(re.findall(r"[a-z,] " + _w.capitalize() + r"\b", _t))
+KAPITAL_DIPAKAI = sorted(w for w, c in _hit.items() if c >= 5)
+
+def kapital_kecil(narr):
+    out = []
+    for w in KAPITAL_DIPAKAI:
+        for m in re.finditer(r"(?<![-\w])" + w + r"(?![-\w])", narr):
+            sebelum = re.findall(r"(\w+)\W*$", narr[max(0, m.start() - 25):m.start()])
+            sesudah = re.match(r"\s+(\w[\w-]*)", narr[m.end():m.end() + 25])
+            if sebelum and sebelum[-1].lower() in SKIP_SEBELUM: continue
+            if sesudah and (sesudah.group(1)[0].isupper() or sesudah.group(1).lower() in SKIP_SESUDAH): continue
+            out.append(narr[max(0, m.start() - 18):m.end() + 6].replace("\n", " "))
+    return out
 
 SLOP_ID = re.compile(r"hiruk.?pikuk|lebih dari sekadar|menyelami|bersemayam|tak pelak|tak ayal|\bdimana\b|seiring berjalannya waktu|tidak dapat dipungkiri|saksi bisu|beresonansi|menggantung di udara", re.I)
 bad = tot = n = 0
@@ -65,6 +87,7 @@ for f in sorted(B.glob("[0-9]*.txt")):
     dial = " ".join(re.findall(r'"([^"]*)"', body))
     if m := re.findall(r"(mengapa|apakah)", dial, re.I): p.append(f"DIALOG-KAKU {len(m)} (kenapa; buang apakah)")
     if m := re.findall(r"bilang", narr, re.I): p.append(f"BILANG-NARASI {len(m)} (di luar dialog pakai berkata)")
+    if m := kapital_kecil(narr): p.append(f"KAPITAL {len(m)} {m[:3]} (kata kekerabatan sebagai acuan ditulis kapital, PUEBI)")
     if m := SLOP_ID.findall(body): p.append(f"SLOP {sorted(set(x.lower() for x in m))[:5]}")
     ph = PENGHUBUNG.findall(body)
     if len(ph) > 25: p.append(f"PENGHUBUNG {len(ph)} (cek sama/pas/terus/tapi)")

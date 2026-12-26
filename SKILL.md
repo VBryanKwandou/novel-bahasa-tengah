@@ -51,6 +51,11 @@ Tokoh yang akrab, atau yang sengaja merendahkan lawan bicaranya, memakai "kamu".
 "terima kasih" dan "bilang" di dialog, jadi keduanya diganti, bukan dibiarkan sebagai sisa sah. Catatan, SMS, surat,
 buku besar, dan frasa asing ditulis miring dengan `<em>`.
 
+Kata kekerabatan yang dipakai narator sebagai nama atau acuan ditulis kapital di mana pun (PUEBI): "flat Nenek",
+"dapur Nenek", "mewarisinya dari Nenek". Huruf kecil hanya untuk makna umum ("seorang nenek di ranjang sebelah",
+"ibu jari", "ibu-ibu") dan bentuk milik ("nenek saya", "nenek Senhora", "ayah Marta"). Cuplikan berorang ketiga
+menulis "nenek Leonor" atau "neneknya", bukan "Nenek". cek.py menandai KAPITAL bila satu novel mencampur keduanya.
+
 Daftar padanan lengkap dan checklist narasi: references/pilihan-kata-literer.md dan references/checklist-narasi.md (tanda (K) = terlalu kaku untuk register ini).
 
 ## 2. Kalimat (masalah kurator: potongan pendek, hubungan tidak jelas)
@@ -137,6 +142,7 @@ Setiap bab punya satu baris `NNN|teks` di kk/g/cuplikan-NOVEL-baru.txt; terbit g
 - Orang ketiga, walaupun babnya orang pertama. Nama tokoh ditulis lengkap sekali.
 - Hanya fakta yang ada di bab versi terbaru. Setelah bab ditulis ulang, cuplikannya dibaca ulang terhadap isi baru.
 - Tidak membuka akhir bab; cukup sampai pertanyaan yang membuat pembaca membuka bab.
+- Kata kekerabatan mengikuti sudut pandang cuplikan: "nenek Leonor" atau "neneknya", bukan "Nenek".
 
 ## 6. Audit dan nilai (bila diminta)
 
