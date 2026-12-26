@@ -4,6 +4,10 @@ Catatan yang mengubah aturan skill. Yang terbaru di atas.
 
 ## 2026-12-27
 
+- Setelah potongan pendek digabung, muncul masalah sebaliknya. Kedua novel punya 25 kalimat 45 kata ke atas (Ubin
+  median 8 kata, p99 35; Garam median 7, p99 31). Delapan di antaranya membingungkan dan dipecah: subjek yang dipisah
+  dari predikatnya oleh dua anak kalimat "yang", dua "padahal" dalam satu daftar, keterangan yang menempel ke kata
+  yang salah, serta "ia" di posisi objek. Daftar benda setelah titik dua dibiarkan karena tetap mudah dibaca.
 - Kapital kata kekerabatan tidak seragam di Ubin: bab 1 menulis "Flat Nenek", bab 12 sampai 20 menulis "flat nenek",
   "dapur nenek", "tulisan nenek". Ada 43 tempat di 11 bab. Semua alat lolos karena tidak ada yang memeriksa kapital.
   Menurut PUEBI, kata kekerabatan yang dipakai sebagai acuan ditulis kapital; makna umum ("seorang nenek", "ibu jari")

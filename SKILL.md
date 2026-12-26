@@ -63,6 +63,10 @@ Daftar padanan lengkap dan checklist narasi: references/pilihan-kata-literer.md 
 - Gabungkan potongan berurutan dengan penghubung: karena, sehingga, sementara, ketika, lalu, tetapi, padahal.
 - Setiap kalimat jelas siapa melakukan apa. Paragraf narasi 3 sampai 6 kalimat yang terhubung.
 - Kalimat pendek hanya di puncak ketegangan, beberapa per adegan.
+- Obat potongan pendek jangan sampai menjadi kalimat raksasa. Kalimat 45 kata ke atas dibaca satu per satu dan dipecah
+  bila subjek dan predikatnya dipisah dua anak kalimat atau lebih, bila ada dua "padahal" atau lima "yang", atau bila
+  keterangannya bisa menempel ke kata yang salah ("polisi muda di kota kecil yang sedang mencari"). Daftar benda yang
+  diawali titik dua boleh tetap panjang. Kata ganti di posisi objek memakai "dia", bukan "ia".
 - Tidak berbunga-bunga, tanpa kiasan klise, detail konkret tetap (bunyi, bau, tangan, benda).
 - Pola AI dari lugas tetap dibuang: penjelasan ulang yang baru dibaca, daftar tiga simetris, akhir yang merangkum,
   frasa "menggantung di udara", "waktu seakan berhenti", "tanpa sadar menahan napas".
