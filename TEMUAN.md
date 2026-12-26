@@ -24,7 +24,11 @@ Catatan yang mengubah aturan skill. Yang terbaru di atas.
   lagi cocok dengan bab yang sudah ditulis ulang. Ke-44 cuplikan itu ditulis ulang, orang ketiga, hanya dengan fakta
   dari bab terbaru.
   Aturan di SKILL.md bagian 5.
-- scripts/batas.json disamakan dengan BATAS di ritme.py ("seperti" 5,0, p90 subset orang pertama).
+- scripts/batas.json disamakan dengan BATAS di ritme.py: "seperti" 5,0, sengaja lebih ketat daripada p90 korpus (5,6).
+- Angka sesudah putaran kedua (per 1.000 kata narasi, Ubin / Garam): "lalu" 1,5 / 0,9 (median korpus 2,0), tag 1,8 /
+  1,6 (1,4), "seperti" 2,8 / 2,7 (3,0), "tak" 3,2 / 4,6 (3,9), kalimat narasi 6 kata atau kurang 27,0 / 24,0 persen (28,0),
+  kalimat berawal Aku 10,9 / 12,9 persen (10,3), "Anda" 0,3 / 0,2 per 1.000 kata dialog (0). Tabel lengkap di
+  references/riset-korpus-browser.md.
 - Kerja paralel di agen utama, tanpa agen latar: antrean terbit berjalan di latar sementara bab berikutnya ditulis,
   sekitar 20 bab per putaran. Verifikasi halaman publik hanya lewat DOM di browser, tanpa API situs.
 

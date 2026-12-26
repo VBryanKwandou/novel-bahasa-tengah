@@ -21,5 +21,5 @@
   "awalAku": 10.3,
   "akuruntun": 0.0
  },
- "catatan": "Sama dengan BATAS di ritme.py. seperti 5,0 = p90 subset orang pertama (p90 semua novel 5,6); pendek 35,0 sengaja di bawah p90 (47,8) karena keluhan kurator."
+ "catatan": "Sama dengan BATAS di ritme.py. \"seperti\" 5,0 sengaja lebih ketat daripada p90 korpus orang pertama (5,6); \"pendek\" 35,0 sengaja di bawah p90 (47,8) karena keluhan kurator. Nilai lain = p90 korpus."
 }

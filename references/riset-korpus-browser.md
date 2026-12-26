@@ -26,19 +26,19 @@ subset 31 novel orang pertama, karena kedua novel kita bernarator aku.
 
 | Ukuran | Median | p90 | Ubin sebelum → sesudah | Garam sebelum → sesudah |
 |---|---:|---:|---:|---:|
-| "lalu" di narasi (1) | 2,0 | 4,1 | 7,6 → 6,5 | 7,5 → 7,0 |
-| tag dialog kata/katanya/kataku (1) | 1,4 | 4,1 | 7,4 → 6,4 | 9,8 → 9,2 |
-| "seperti" di narasi (1) | 3,0 | 5,6 | 5,3 → 5,1 | 6,6 → 6,3 |
-| "tak" di narasi (1) | 3,9 | 14,4 | 0,0 → 0,7 | 0,0 → 0,4 |
-| "tidak" di narasi (1) | 10,0 | 17,5 | 17,3 → 16,4 | 19,2 → 18,7 |
-| % kalimat narasi 6 kata atau kurang | 28,0 | 47,8 | 35,4 → 33,9 | 45,7 → 44,3 |
-| % kalimat berawal "Aku" (novel orang pertama) (1) | 10,3 | 20,6 | 13,3 → 13,0 | 20,0 → 19,4 |
-| pasangan "Aku" beruntun per 100 kalimat (orang pertama) (1) | 0,0 | 3,0 | 1,6 → 1,4 | 4,0 → 3,7 |
-| "tidak" per 1.000 kata dialog | 4,2 | 25,9 | 25,8 → 24,2 | 27,6 → 27,1 |
-| "Anda" per 1.000 kata dialog | 0,0 | 3,6 | 6,1 → 4,4 | 2,4 → 2,4 |
-| kata lisan di narasi | 1,2 | 15,8 | 0,2 → 0,2 | 0,0 → 0,0 |
-| kata lisan di dialog | 38,7 | 169,4 | 0,2 → 0,2 | 0,0 → 0,0 |
-| panjang kalimat narasi (kata) | 10,9 | 17,4 | 11,7 → 12,1 | 8,8 → 9,0 |
+| "lalu" di narasi (1) | 2,0 | 4,1 | 7,6 → 1,5 | 7,5 → 0,9 |
+| tag dialog kata/katanya/kataku (1) | 1,4 | 4,1 | 7,4 → 1,8 | 9,8 → 1,6 |
+| "seperti" di narasi (1) | 3,0 | 5,6 | 5,3 → 2,8 | 6,6 → 2,7 |
+| "tak" di narasi (1) | 3,9 | 14,4 | 0,0 → 3,2 | 0,0 → 4,6 |
+| "tidak" di narasi (1) | 10,0 | 17,5 | 17,3 → 12,6 | 19,2 → 11,3 |
+| % kalimat narasi 6 kata atau kurang | 28,0 | 47,8 | 35,4 → 27,0 | 45,7 → 24,0 |
+| % kalimat berawal "Aku" (novel orang pertama) (1) | 10,3 | 20,6 | 13,3 → 10,9 | 20,0 → 12,9 |
+| pasangan "Aku" beruntun per 100 kalimat (orang pertama) (1) | 0,0 | 3,0 | 1,6 → 0,5 | 4,0 → 0,5 |
+| "tidak" per 1.000 kata dialog | 4,2 | 25,9 | 25,8 → 21,7 | 27,6 → 24,8 |
+| "Anda" per 1.000 kata dialog | 0,0 | 3,6 | 6,1 → 0,3 | 2,4 → 0,2 |
+| kata lisan di narasi | 1,2 | 15,8 | 0,2 → 0,0 | 0,0 → 0,0 |
+| kata lisan di dialog | 38,7 | 169,4 | 0,2 → 0,0 | 0,0 → 0,0 |
+| panjang kalimat narasi (kata) | 10,9 | 17,4 | 11,7 → 13,1 | 8,8 → 12,1 |
 
 "Sebelum" = bab sebelum putaran ritme 23 Desember 2026, "sesudah" = bab sekarang.
 
@@ -49,11 +49,15 @@ subset 31 novel orang pertama, karena kedua novel kita bernarator aku.
    sekali, terima kasih, terus + kata kerja).
 2. Yang tertinggal adalah kebiasaan ritme dari penulisan ulang sebelumnya: "lalu" (pengganti "terus"), tag
    kata/kataku, "seperti", kalimat pendek, kalimat beruntun berawal Aku, dan tidak pernah memakai "tak".
-   Semuanya jauh di atas median, sebagian di atas p90.
+   Semuanya jauh di atas median, sebagian di atas p90 (kolom "sebelum").
 3. Novel populer memakai "tak" di narasi dan "Anda" hampir tidak pernah muncul di dialog. Sapaan hormat ditulis
    dengan gelar ("Padre sudah melapor?"), bukan Anda.
 4. Batas di scripts/ritme.py diambil dari tabel ini: p90 sebagai batas per bab, median sebagai target. Untuk kalimat
    pendek batasnya 35 persen, di bawah p90, karena kurator mengeluhkan narasi pendek-pendek.
+5. Sesudah putaran kedua (26 Desember 2026), kolom "sesudah": "lalu", tag, "seperti", kalimat pendek, dan kalimat
+   berawal Aku di kedua novel berada di sekitar atau di bawah median korpus, "tak" sudah dipakai, dan "Anda" di
+   dialog hampir nol. Lint novel juga bersih dari "terima kasih" dan "bilang", yang kini diganti kata asing tokoh dan
+   berkata/menyuruh/mengaku.
 
 ## Catatan
 
