@@ -12,6 +12,12 @@ DIA-NARASI: "dia" sebagai subjek di narasi (di luar dialog dan <em>); narasi mem
 preposisi, dan kalimat celah ("dia yang ...") tidak ditandai.
 IA-DIALOG: "ia" di dalam dialog ("...") di luar <em>; orang berbicara memakai "dia". Kutipan di dalam catatan
 <em> tidak ditandai.
+DIALOG-KAKU: "mengapa" di dialog, dan "apakah" yang membuka pertanyaan langsung ("Dan apakah kamu ...?",
+"Padre, apakah ...?"). Kalimat tak langsung ("dia bertanya apakah ...") baku dan tidak ditandai.
+BILANG-NARASI: bilang/kubilang/dibilang di narasi (di luar dialog). PENGHUBUNG dan lint ikut menangkap
+bentuk berawalan ku-/kau-/di- ("kubilang", "dikasih"); "terbilang" dan "berbilang" tidak ditandai.
+--uji: uji mandiri; jalankan setelah mengubah regex. Setiap detektor harus menyala pada contoh buruk
+dan diam pada contoh bersih.
 BANDING: perbandingan "lebih tinggi dari(ku)" yang seharusnya "daripada" (PUEBI). "lebih dari dua" dan "lebih jauh
 dari rumah" tidak ditandai.
 """
@@ -20,6 +26,33 @@ from pathlib import Path
 
 argv = sys.argv[1:]
 ASING = "--latar-asing" in argv
+if "--uji" in argv:
+    # Uji mandiri: setiap detektor harus menyala pada contoh buruk dan diam pada contoh bersih.
+    # Dibuat setelah dua regex (DIALOG-KAKU, BILANG-NARASI) ternyata berisi karakter backspace dan mati diam-diam.
+    import os, subprocess, tempfile
+    BURUK = ("Bab Uji Buruk\n\nNenek tidur. Aku melihat Nenek. Pagi itu Nenek bangun. Siang itu Nenek makan. "
+             "Malam itu Nenek pergi. Kopi untuk Nenek dingin. Aku masuk ke flat nenek dengan kunci lama.\n\n"
+             "Dia membuka pintu dan duduk.\n\nAku bilang kepadanya, lalu kubilang lagi.\n\n"
+             "\"Mengapa kamu datang? Dan apakah kamu melihatnya?\"\n\n\"Ia sudah pergi,\" kataku.\n\n"
+             "Ia lebih tinggi dariku.\n\nAku nggak tahu, dan tatkala itu ada yang tak terucap.\n\n"
+             "Ia makan di warung \u2014 tanda pisah.\n")
+    BERSIH = ("Bab Uji Bersih\n\nIa membuka pintu. Jumlahnya terbilang banyak, lebih dari dua.\n\n"
+              "\"Dia bertanya apakah kamu sudah makan,\" kataku.\n\n<em>Ia pergi pagi ini.</em>\n")
+    HARUS = ["DASH", "AI", "LISAN", "KAKU", "LOKAL", "DIALOG-KAKU", "BILANG-NARASI", "DIA-NARASI",
+             "IA-DIALOG", "BANDING", "KAPITAL"]
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "001.txt").write_text(BURUK, encoding="utf-8")
+        Path(d, "002.txt").write_text(BERSIH, encoding="utf-8")
+        r = subprocess.run([sys.executable, __file__, d, "1", "2", "--latar-asing", "--min", "1"],
+                           capture_output=True, text=True, encoding="utf-8",
+                           env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+    baris = {l.split()[0]: l for l in r.stdout.splitlines() if l[:3].isdigit()}
+    nyala = {x.split()[0] for x in baris.get("001", "|").split("|", 1)[1].split(" ; ") if x.strip()}
+    hilang = [h for h in HARUS if h not in nyala]
+    salah = baris.get("002")
+    print("uji contoh buruk:", "semua detektor menyala" if not hilang else f"TIDAK MENYALA {hilang}")
+    print("uji contoh bersih:", "bersih" if not salah else f"SALAH TANDA {salah}")
+    sys.exit(1 if hilang or salah else 0)
 argv = [x for x in argv if x != "--latar-asing"]
 LOKAL = re.compile(r"\b(SMA|SMP|SD|SMK|ojek|warung|rupiah|KTP|angkot|mbak|nasi goreng|sambal|Jakarta|Indonesia)\b|\b(?:Pak|Bu|Mas|Kak)\s+[A-Z]")
 MIN = 1500
@@ -33,7 +66,7 @@ z = int(argv[2]) if len(argv) > 2 else 9999
 
 LISAN = re.compile(r"\b(nggak|ngga|enggak|gak|udah|udahan|banget|kayak|kayaknya|aja|doang|emang|gitu|gini|gimana|bikin\w*|kelar|ngapain|sih|dong|deh|kok|nih|tuh|bener|beneran|gede|bareng|soalnya|makanya|lagian|barusan|nemu|nyari|ketemu|ngomong\w*|ngerti|mikir\w*|inget|seneng|capek|cape|abis|dateng|liat\w*|nungguin|cuma|kalo|ngeliat\w*|ngelihat\w*|nyopot\w*|copot\w*|bego|mampus)\b", re.I)
 INV = re.compile(r"\b(?:nunggu\w*|duluan|pakein|di(?!ngin)\w{3,}(?:hin|kin|sin|pin|rin|nin|lin|tin|bin|win))\b", re.I)
-PENGHUBUNG = re.compile(r"\b(sama|pas|terus|tapi|kasih|bilang\w*)\b", re.I)
+PENGHUBUNG = re.compile(r"\b(sama|pas|terus|tapi|(?:ku|kau|di)?kasih|(?:ku|kau|di)?bilang\w*)\b", re.I)
 NGNY = re.compile(r"(?<![-\w])(?:ng|ny)\w+", re.I)
 NGOK = set("nyaris nyata nyatanya nyawa nyala nyalanya nyalakan nyaman nyamannya nyanyi nyanyian nyanyiannya nyanyikan nyanyianku nyonya nyamuk nyeri nyerinya nyenyak nyali nyalinya nyiur ngeri ngerinya ngilu ngarai nganga ngengat".split())
 KAKU = re.compile(r"\b(tatkala|engkau|dikau|nan|adapun|hendak(?:lah)?|menyantap|bersantap|sesungguhnya|niscaya|sekonyong-konyong)\b", re.I)
@@ -60,6 +93,20 @@ def dia_narasi(teks):
         if re.search(r"(?:^|[.,;:!?\"]\s*|\b" + _KONJ + r"\s)$", pre, re.I) or re.match(r"\s+" + _PRED, post):
             out.append((pre[-15:] + m.group(0) + post[:12]).replace("\n", " "))
     return out
+
+def dialog_kaku(kutipan):
+    """"mengapa" di dialog, dan "apakah" yang membuka pertanyaan langsung ("Apakah kamu...?",
+    "Dan apakah...?", "Padre, apakah...?"). "Bertanya apakah..." (kalimat tak langsung) itu baku dan
+    tidak ditandai."""
+    out = []
+    for q in kutipan:
+        out += [m.group(0) for m in re.finditer(r"\bmengapa\b", q, re.I)]
+        for s in re.split(r"(?<=[.!?])\s+", q):
+            s = s.strip()
+            if s.endswith("?") and re.match(r"(?:(?:dan|lalu|jadi|tetapi)\s+|[^,]{1,30},\s+)?apakah\b", s, re.I):
+                out.append(s[:40])
+    return out
+
 
 def ia_dialog(teks):
     t = re.sub(r"<em>.*?</em>", "", teks, flags=re.S)
@@ -116,8 +163,8 @@ for f in sorted(B.glob("[0-9]*.txt")):
     if telah > 8: p.append(f"TELAH {telah}")
     narr = re.sub(r'"[^"]*"', '""', body)
     dial = " ".join(re.findall(r'"([^"]*)"', body))
-    if m := re.findall(r"(mengapa|apakah)", dial, re.I): p.append(f"DIALOG-KAKU {len(m)} (kenapa; buang apakah)")
-    if m := re.findall(r"bilang", narr, re.I): p.append(f"BILANG-NARASI {len(m)} (di luar dialog pakai berkata)")
+    if m := dialog_kaku(re.findall(r'"([^"]*)"', body)): p.append(f"DIALOG-KAKU {len(m)} {m[:3]} (kenapa; buang Apakah di awal pertanyaan)")
+    if m := re.findall(r"\b(?:ku|kau|di)?bilang\w*", narr, re.I): p.append(f"BILANG-NARASI {len(m)} (di luar dialog pakai berkata)")
     if m := dia_narasi(L[1] if len(L) > 1 else ""): p.append(f"DIA-NARASI {len(m)} {m[:3]} (narasi memakai ia)")
     if m := ia_dialog(L[1] if len(L) > 1 else ""): p.append(f"IA-DIALOG {len(m)} {m[:3]} (dialog memakai dia)")
     if m := BANDING.findall(body): p.append(f"BANDING {len(m)} (lebih ... daripada, bukan dari)")

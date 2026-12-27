@@ -11,7 +11,9 @@ korpus 171 novel populer Wattpad dan KaryaKarsa yang dibaca lewat browser. Isiny
 - `SKILL.md`: register, daftar kata yang dihindari dan penggantinya, aturan kalimat, target ritme, alur kerja per bab.
 - `scripts/cek.py`: pemeriksa bab. Menandai kata lisan, kata kaku, "telah" berulang, penghubung lisan yang menumpuk,
   tanda pisah panjang, frasa khas tulisan mesin, bab di bawah batas kata, "dia" sebagai subjek di narasi (DIA-NARASI),
-  "ia" di dalam dialog (IA-DIALOG), perbandingan "lebih ... dari" (BANDING), dan kapital kata kekerabatan yang tidak seragam (KAPITAL).
+  "ia" di dalam dialog (IA-DIALOG), "mengapa" dan "Apakah" pembuka pertanyaan di dialog (DIALOG-KAKU), "bilang/kubilang"
+  di narasi (BILANG-NARASI), perbandingan "lebih ... dari" (BANDING), dan kapital kata kekerabatan yang tidak seragam (KAPITAL).
+  `--uji` menjalankan uji mandiri: setiap detektor harus menyala pada contoh buruk dan diam pada contoh bersih.
 - `scripts/ritme.py`: mengukur bab terhadap korpus ("lalu", tag kata/kataku, "seperti", kalimat pendek, kalimat
   berawal Aku, "tidak/tak", "Anda") dan dengan `--rinci` menunjukkan nomor baris yang perlu dirangkai.
 - `references/`: riset korpus browser, riset 29 novel, daftar pilihan kata literer, dan checklist narasi.
@@ -27,6 +29,7 @@ git clone https://github.com/VBryanKwandou/novel-bahasa-tengah ~/.claude/skills/
 ## Cek bab
 
 ```bash
+python ~/.claude/skills/novel-bahasa-tengah/scripts/cek.py --uji
 python ~/.claude/skills/novel-bahasa-tengah/scripts/cek.py path/ke/bab 1 50 --min 1500
 python ~/.claude/skills/novel-bahasa-tengah/scripts/ritme.py path/ke/bab 1 50
 python ~/.claude/skills/novel-bahasa-tengah/scripts/ritme.py path/ke/bab 7 7 --rinci

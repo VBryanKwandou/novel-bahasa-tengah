@@ -4,6 +4,29 @@ Catatan yang mengubah aturan skill. Yang terbaru di atas.
 
 ## 2026-12-27
 
+- Dua detektor cek.py mati sejak commit 5d9cb21: regex DIALOG-KAKU dan BILANG-NARASI berisi karakter backspace
+  (0x08), bukan `\b`, karena ditulis lewat string Python biasa. Keduanya tidak pernah menandai apa pun, padahal
+  laporan tetap "bermasalah 0". Setelah diperbaiki, DIALOG-KAKU menemukan 27 "apakah/mengapa" di dialog. Sebanyak
+  24 di antaranya kalimat tak langsung ("dia bertanya apakah ...") yang baku, jadi detektor dipersempit sesuai §1:
+  hanya "mengapa" dan "Apakah" yang membuka pertanyaan langsung. Tiga pertanyaan langsung diperbaiki: Garam 13
+  ("Dan kamu melihatnya?"), Ubin 43, dan Ubin 49 ("Padre melapor kepada uskup?"). Ubin 29 ikut diperbaiki karena
+  "Dia tanya ... kenal" lisan; kini "Dia bertanya ... mengenal". cek.py kini punya `--uji`; uji itu menangkap
+  regex rusak (dicoba dengan memasang kembali backspace: "TIDAK MENYALA ['BILANG-NARASI']").
+- Bentuk berawalan lolos dari semua pemeriksa: `\bbilang` tidak cocok dengan "kubilang", jadi "Sudah kubilang"
+  di Ubin 15 tidak tertangkap lint, PENGHUBUNG, maupun ritme. Pola kini `(ku|kau|di)?bilang` dan `(ku|kau|di)?kasih`;
+  "terbilang" tetap tidak ditandai. Kalimat itu menjadi "Sudah kukatakan".
+- Baca ulang Ubin 14-15 dan Garam 13-14 menemukan 13 tabrakan lagi. Kutipan ulang yang menyimpang dari bab asal:
+  ancaman Dominique dibalik (Garam 4: kalau tidak tanda tangan, Julien pulang dalam kantong), Noémie disebut
+  "bertanya" padahal di Garam 8 ia menyatakan, dan cerita sampul yang sebagian berasal dari Sandro disebut perintah
+  Benali saja. Pengetahuan tokoh: Teresa tahu Duarte menunjukkan katalog 1984 tanpa pernah diberi tahu, jadi kini ia
+  bertanya dan Leonor menjawab. Logika: Anselmo berkata Rui "tidak pernah ke sini" lalu "berdiri di pagar"; Tonio
+  "tidak berbicara sepanjang perjalanan" lalu berbicara; "pintu yang tertutup itu" yang tak pernah ditutup; ponsel
+  yang "diambil lagi dari meja" padahal belum pernah diletakkan; nasihat Teresa yang berputar ("tanyakan kepada
+  penjualnya siapa penjualnya"); lembar 2025 "paling atas" padahal urutannya menaik; tulisan Nenek "tegak yang agak miring" diselaraskan dengan
+  Ubin 11; lantai batu yang "meredam" langkah; Teresa "masuk ruang operasi pukul delapan" padahal pesan pukul 07.50
+  berkata ia sudah masuk. Fakta lokal dibuat umum: arsip keuskupan tanpa "di Porto", bentuk teluk En-Vau, waktu
+  mendaki dari Cassis, dan kaca penghubung antargerbong metro. Cuplikan Garam 13 yang berkata kapten "tersenyum"
+  (di teks matanya "menjadi diam") dan memakai "keceplosan" ditulis ulang.
 - Arah sebaliknya dari aturan "dia di dialog, ia di narasi" juga bocor, dan jauh lebih banyak: 279 "ia" di dalam
   dialog (Ubin 27 bab, Garam 9 bab). Paling sering di monolog panjang tokoh tua yang bercerita, misalnya Rui di Ubin 16
   (26 kali): "Ia tidak pernah datang ke Vila do Conde." Di mulut tokoh, "ia" terdengar seperti membaca buku. Semua

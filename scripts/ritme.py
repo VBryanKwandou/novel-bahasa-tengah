@@ -39,8 +39,8 @@ LISAN = [
     ("sama", re.compile(r"\bsama\s+" + ORANG + r"\b")),
     ("pas", re.compile(r"\b[Pp]as\s+(?:aku|dia|kamu|kami|kita|mereka|itu|sedang|lagi|masih|baru|mau|" + NAMA + r")\b|(?:^|[.!?,;]\s+)[Pp]as\b")),
     ("terus", re.compile(r"(?:^|[.!?,;]\s+)[Tt]erus\b(?![- ]menerus| terang)|\bterus\s+(?:aku|dia|kamu|kami|kita|mereka|" + NAMA + r")\b")),
-    ("kasih", re.compile(r"(?<![Tt]erima )\b(?:di|ng)?kasih\b(?!\s+sayang)")),
-    ("bilang", re.compile(r"\bbilang\w*", re.I)),
+    ("kasih", re.compile(r"(?<![Tt]erima )\b(?:di|ng|ku|kau)?kasih\b(?!\s+sayang)")),
+    ("bilang", re.compile(r"\b(?:ku|kau|di)?bilang\w*", re.I)),
     ("copot", re.compile(r"\b(?:nyopot|copot|dicopot|kecopot)\w*", re.I)),
 ]
 TAG = re.compile(r"\bkata(?:nya|ku|mu)?\b", re.I)

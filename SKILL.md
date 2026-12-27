@@ -123,7 +123,14 @@ bertabrakan. Sebelum menulis ulang ekstra, cari (grep) nama tempat, jam, umur, d
   lain: tokoh yang tahu sesuatu harus pernah diberi tahu atau melihatnya di halaman sebelumnya.
 - Logika fisik dalam satu adegan dibaca ulang: siapa memegang apa, benda menghadap ke atas atau terbalik, rantai pintu
   terpasang atau dilepas, di mana tokoh berada saat mengucapkan "rumah ini", berapa ujung meja makan.
-- Fakta lokal yang tidak bisa dipastikan (nomor rute bus, jadwal) dibuat umum, bukan ditebak.
+- Fakta lokal yang tidak bisa dipastikan (nomor rute bus, jadwal, wilayah keuskupan) dibuat umum, bukan ditebak.
+- Kalimat yang dikutip ulang tokoh dari bab lain dicocokkan kata demi kata dengan bab asalnya. Ancaman, janji, dan
+  ucapan tokoh lain paling sering berubah makna saat diingat ("kalau tanda tangan, kamu pulang" tertukar dengan
+  "kalau tidak, pulang dalam kantong"; pernyataan berubah menjadi pertanyaan).
+- Urutan dan arah benda yang disebut dua kali harus searah: kalau lembar 1980 paling atas di ikatan pertama, lembar
+  2025 paling bawah di ikatan terakhir. Ciri tulisan tangan memakai kata yang sama di setiap bab ("nyaris tegak,
+  sedikit miring ke kanan"), bukan "tegak" di satu bab dan "miring" di bab lain.
+- Nasihat tokoh dibaca sebagai logika: "kalau ingin tahu siapa penjualnya, tanyakan kepada penjualnya" berputar.
 
 ## 4. Alur kerja per bab
 
@@ -131,11 +138,13 @@ bertabrakan. Sebelum menulis ulang ekstra, cari (grep) nama tempat, jam, umur, d
 2. Tulis ulang seluruh bab sekaligus (bukan cari-ganti kata), mengikuti §1 dan §2.
 3. Simpan, jalankan `python scripts/cek.py FOLDER_BAB NNN NNN` (skrip skill ini), `python scripts/ritme.py FOLDER_BAB
    NNN NNN`, dan `python lint.py NNN NNN` di folder novel kalau ada (lint novel juga memeriksa unsur Indonesia). Target:
-   tanpa KATA/DASH/AI/KAKU/KAPITAL/BANDING/DIA-NARASI/IA-DIALOG, LISAN 0, PENGHUBUNG wajar (sisa sah: "sama" = serupa, "terus" = terus-menerus, "pas" =
+   tanpa KATA/DASH/AI/KAKU/KAPITAL/BANDING/DIA-NARASI/IA-DIALOG/DIALOG-KAKU/BILANG-NARASI, LISAN 0, PENGHUBUNG wajar (sisa sah: "sama" = serupa, "terus" = terus-menerus, "pas" =
    cocok, "bilang" di dialog), dan tanpa ">" di ritme.py kecuali ada alasan yang dicatat. "tanah liat" bukan lisan.
    Untuk novel panjang, kerjakan per bab berurutan dan catat satu baris per bab di file progres (sebelum, sesudah,
    catatan), supaya pekerjaan bisa dilanjutkan kalau terhenti.
    Temuan baru (kata lolos, salah positif, keluhan kurator) dicatat di TEMUAN.md dan daftar di §1 serta cek.py diperbarui.
+   Setiap kali regex di cek.py diubah, jalankan `python scripts/cek.py --uji`: setiap detektor harus menyala pada contoh
+   buruk dan diam pada contoh bersih. Laporan "bermasalah 0" tidak berarti apa-apa kalau detektornya mati.
 4. Kalau drive E penuh (cek `(Get-PSDrive E).Free`), tulis dulu ke scratchpad di C:, lint di sana, lalu salin dan `cmp`.
 5. Jangan menyerahkan ke agen latar kalau pengguna minta kerja di agen utama. Kerja paralel tetap bisa dilakukan di
    agen utama: perintah latar (antrean terbit), beberapa panggilan alat sekaligus, dan sekitar 20 bab per putaran.
