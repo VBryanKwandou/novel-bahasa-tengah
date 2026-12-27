@@ -4,6 +4,26 @@ Catatan yang mengubah aturan skill. Yang terbaru di atas.
 
 ## 2026-12-27
 
+- Baca ulang Garam 15-18 dan Ubin 14-19 menemukan 39 tabrakan yang lolos dari semua alat. Perubahan yang tidak
+  merambat: "lima jam" di jendela (Garam 16) diubah menjadi "empat jam lebih" agar cocok dengan jam bangun dan jam
+  mobil datang, tetapi Garam 17 masih mengingat "lima jam". Nama alun-alun di L'Estaque dibuat umum di Garam 16,
+  padahal Garam 17 dan 18 masih menyebutnya; keduanya ikut dibuat umum, sedangkan Saint-Henri dipertahankan karena
+  Garam 49 dan 50 bersandar padanya. Letak benda: Nuno disuruh mengambil kacamata baca Teresa (Ubin 18), padahal di
+  Ubin 15 kacamata itu sudah ia ambil; rosario juga tidak bisa dipakai karena di Ubin 12 rosario ada di tas Teresa,
+  jadi kini buku doa. Keadaan luka: pukul tujuh Nuno melihat "perban", padahal saputangan Duarte baru dibuka pukul
+  sepuluh. Adegan yang diceritakan dua kali: katalog lelang di Ubin 16 dibuka "di meja dapur sementara Amélia
+  memasak" dan dikembalikan hari itu juga, sedangkan Ubin 46 (sudut pandang Rui) menulis meja makan, Amélia sudah
+  tidur, dan Sabtu berikutnya; Ubin 16 diselaraskan. Ubin 16 juga mengutip Duarte untuk kalimat yang tidak pernah ia
+  ucapkan. Logika waktu: "bertahun-tahun kemudian" untuk wajah yang sudah tercetak di katalog 1984 menjadi "sebelum
+  tahun 1984"; obat keras yang berhenti "sejak Senin", hari operasi, menjadi "sejak Selasa"; "lima minggu sebelum
+  ia meninggal" untuk 30 Januari dan kematian awal Maret menjadi "sebulan lebih sedikit". Pengetahuan narator:
+  "klakson kapal di Sungai Tejo" dari telepon Duarte, padahal Leonor tidak tahu ia di mana dan Ubin 17 menunjukkan ia
+  tidak pernah kembali ke Lisbon. Cuplikan Ubin 15 ("Dari Lisbon") dan Garam 15 ("laci terkunci", padahal laci itu
+  ternyata tidak terkunci) ditulis ulang; Ubin 15 diterbitkan dengan cuplikan baru (257 karakter, COCOK).
+- "Persis yang ia lakukan" dan "persis saat ..." (tanpa *seperti*) muncul sembilan kali; semuanya menjadi "persis
+  seperti" atau disusun ulang. Penggantian pertama memakai "sama dengan", dan lint langsung menandai dua di antaranya
+  sebagai LISAN. Itu benar secara aturan novel: kurator menandai "sama", jadi "sama dengan" tidak dipakai sebagai
+  jalan pintas. "Kabel ties" (10 kali di Garam) menjadi "pengikat kabel".
 - Dua detektor cek.py mati sejak commit 5d9cb21: regex DIALOG-KAKU dan BILANG-NARASI berisi karakter backspace
   (0x08), bukan `\b`, karena ditulis lewat string Python biasa. Keduanya tidak pernah menandai apa pun, padahal
   laporan tetap "bermasalah 0". Setelah diperbaiki, DIALOG-KAKU menemukan 27 "apakah/mengapa" di dialog. Sebanyak

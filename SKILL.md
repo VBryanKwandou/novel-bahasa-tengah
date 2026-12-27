@@ -55,6 +55,11 @@ buku besar, dan frasa asing ditulis miring dengan `<em>`.
 Perbandingan memakai "daripada": "lebih tinggi daripada aku", "lebih kecil daripada biasanya". "Dari" tetap untuk
 jumlah ("lebih dari dua jam") dan tempat ("lebih jauh dari rumah"). cek.py menandai BANDING.
 
+Tulis "persis seperti yang ia lakukan", bukan "persis yang ia lakukan" atau "persis saat ...". Jangan menggantinya
+dengan "sama dengan", karena lint menandai "sama" (kurator menandainya). Kalau jatah *seperti* bab itu sudah tipis,
+susun ulang: "hal yang juga ia lakukan di ruang ganti". Istilah campuran Inggris yang punya padanan umum diganti di
+seluruh novel sekaligus, misalnya "kabel ties" menjadi "pengikat kabel".
+
 Kata kekerabatan yang dipakai narator sebagai nama atau acuan ditulis kapital di mana pun (PUEBI): "flat Nenek",
 "dapur Nenek", "mewarisinya dari Nenek". Huruf kecil hanya untuk makna umum ("seorang nenek di ranjang sebelah",
 "ibu jari", "ibu-ibu") dan bentuk milik ("nenek saya", "nenek Senhora", "ayah Marta"). Cuplikan berorang ketiga
@@ -131,6 +136,16 @@ bertabrakan. Sebelum menulis ulang ekstra, cari (grep) nama tempat, jam, umur, d
   2025 paling bawah di ikatan terakhir. Ciri tulisan tangan memakai kata yang sama di setiap bab ("nyaris tegak,
   sedikit miring ke kanan"), bukan "tegak" di satu bab dan "miring" di bab lain.
 - Nasihat tokoh dibaca sebagai logika: "kalau ingin tahu siapa penjualnya, tanyakan kepada penjualnya" berputar.
+- Angka, durasi, atau nama tempat yang diubah di satu bab di-grep ke seluruh novel sebelum disimpan. "Lima jam" yang
+  menjadi "empat jam lebih" di satu bab masih diingat "lima jam" di bab berikutnya; nama alun-alun yang dibuat umum
+  di satu bab masih disebut di dua bab sesudahnya. Nama yang menjadi sandaran bab-bab akhir dipertahankan.
+- Benda yang menjadi alasan sebuah adegan dicek letak terakhirnya. Tokoh tidak bisa disuruh mengambil kacamata yang
+  sudah ia ambil dua bab sebelumnya, dan penggantinya tidak boleh benda yang sudah ada di tas pemiliknya. Luka juga
+  punya keadaan: tangan yang masih dibungkus saputangan tidak dilihat tokoh lain sebagai "perban".
+- Adegan yang diceritakan dua kali (lewat dialog, lalu dari sudut pandang tokoh itu sendiri di bab lain) disamakan:
+  tempat, siapa yang ada, siapa melakukan apa, dan urutan hari.
+- Cuplikan dicek ulang setiap kali babnya berubah. Cuplikan yang menyebut tempat atau fakta yang sudah dibuang dari
+  bab (tokoh menelepon "dari Lisbon") ikut ditulis ulang sebelum bab diterbitkan ulang.
 
 ## 4. Alur kerja per bab
 
