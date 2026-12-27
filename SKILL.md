@@ -144,6 +144,23 @@ bertabrakan. Sebelum menulis ulang ekstra, cari (grep) nama tempat, jam, umur, d
   punya keadaan: tangan yang masih dibungkus saputangan tidak dilihat tokoh lain sebagai "perban".
 - Adegan yang diceritakan dua kali (lewat dialog, lalu dari sudut pandang tokoh itu sendiri di bab lain) disamakan:
   tempat, siapa yang ada, siapa melakukan apa, dan urutan hari.
+- Kehadiran tokoh dicek di bab tempat rencana itu terjadi. Kalau satu bab berkata "dia tinggal di rumah bersama Ibu",
+  bab pesta harus menaruh Ibu di rumah, bukan di kapal. Hal yang sama untuk cerita sampul: yang dikatakan tokoh kepada
+  lawan ("dia sedang bersembunyi") harus sama dengan yang ia katakan di telepon dua bab kemudian.
+- Selisih hari dihitung dari tanggal yang tertulis, bukan dikira: "empat hari lagi" dari Selasa ke Jumat salah, begitu
+  pula "kemarin pagi" untuk hari Senin kalau babnya Rabu malam. Jam menentukan kata: 11.52 itu siang.
+- Angka yang diucapkan lebih dari satu tokoh (lama menolak, lama bertugas, umur) di-grep dan disamakan. Tokoh tidak
+  boleh berkata "dua puluh tahun" kalau di bab sebelumnya ia sendiri berkata dua puluh tiga.
+- Tokoh yang sudah diperkenalkan lengkap (umur, riwayat) tidak diperkenalkan ulang dengan riwayat yang sama di bab
+  kemudian. Ganti dengan rujukan ke pertemuan terakhir.
+- Fakta dunia nyata yang bisa dihitung dicek: fase bulan untuk malam bertanggal (sehari setelah bulan baru tidak ada
+  bulan lewat tengah malam), jam fajar untuk pagi bertanggal, sisi lalu lintas negara latar (Portugal dan Prancis
+  lajur kanan: menyalip di kiri, bahu jalan di kanan), dan warna rambu (autoestrada Portugal biru).
+- Menghapus detail juga di-grep dulu ke seluruh novel. "Bibinya tuli" yang dikira bertabrakan ternyata ditulis lagi di
+  bab lain dan memang benar.
+- Bab yang menceritakan ulang adegan pembuka dari mata tokoh lain ditulis sambil membuka adegan aslinya: tempat
+  menunggu, lift atau tangga, siapa lari ke mana, urutan ucapan dan tindakan, jam. Dialog boleh tetap, detail fisik
+  mengikuti adegan asli.
 - Cuplikan dicek ulang setiap kali babnya berubah. Cuplikan yang menyebut tempat atau fakta yang sudah dibuang dari
   bab (tokoh menelepon "dari Lisbon") ikut ditulis ulang sebelum bab diterbitkan ulang.
 
@@ -172,6 +189,9 @@ di latar memanggil terbit1.sh untuk setiap baris (peta post di kk/g/peta.txt). S
 menghentikannya. Setelah terbit, cekpublik.js membaca halaman publik dan mencatat `COCOK` (judul, cuplikan, jumlah
 paragraf) atau `BEDA` di kk/g/terbit-ritme.log. Baris tanpa hasil diperiksa ulang dengan kk/g/verifikasi.sh.
 Gambar lama dipertahankan. Harga: bab 1 sampai 15 Gratis, 16+ berbayar.
+Sebelum menyalakan pekerja, pastikan `curl 127.0.0.1:9223/json/version` menjawab dan status login dicek lewat DOM
+dashboard; kalau port mati, pekerja menandai setiap bab GAGAL dalam hitungan detik. Baris log "OK ... ERR timeout"
+berarti bab terbit tetapi belum terverifikasi, jadi bab itu dimasukkan lagi ke antrean.
 
 ### Cuplikan
 

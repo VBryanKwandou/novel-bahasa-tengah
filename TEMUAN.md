@@ -4,6 +4,49 @@ Catatan yang mengubah aturan skill. Yang terbaru di atas.
 
 ## 2026-12-27
 
+- Baca ulang Garam 29-35 dan Ubin 30-36 menemukan 30 tabrakan lagi (15 per novel) yang lolos dari semua alat. Kehadiran tokoh:
+  Sandro menyuruh Julien tinggal di rumah "bersama Ibu dan Marchetti" pada malam pesta, padahal Garam 35 menaruh
+  Paola di kapal dan Garam 36 menunjukkan Julien sendirian setelah Marchetti pergi. Di Garam 30 Paola berkata kepada
+  Orsu bahwa ia tidak tahu Sandro di mana, padahal di Garam 31 ia berkata Sandro sedang tidur dan Marchetti
+  merawatnya. Selisih hari yang dikira-kira: "empat hari lagi" dari Selasa ke Jumat, "minggu lalu" untuk kue yang
+  dibuat dua hari sebelumnya, "sembilan belas hari" sejak terakhir ke flat padahal Garam 17 membawanya ke sana
+  sembilan hari sebelumnya, "kemarin pagi" untuk foto yang dilihat hari Senin, dan "dua hari sebelumnya" untuk
+  kesaksian 9 Februari dan jenazah 15 Februari. Angka yang diucapkan dua tokoh: Orsu berkata "dua puluh tahun"
+  padahal di telepon ia sendiri berkata dua puluh tiga, Anselmo "empat puluh tahun" di kapel padahal ia sendiri
+  berkata tiga puluh tiga, dan Teresa 32 di satu bab, 33 di dua bab lain. Kalimat yang diulang: ucapan Joaquim kepada
+  Teresa disebut "kalimat yang juga ia ucapkan kepada Rui", tetapi bunyinya lain. Benda dan tempat: boneka kucing
+  "di dasbor" padahal tergantung di spion, dua laki-laki "duduk di cincin besi" yang terpasang di dinding, Rui "di
+  lantai empat" rumah sakit Teresa padahal ia dirawat di rumah sakit lain, dan rambut yang "dipotong makin pendek"
+  lalu digelung. Perkenalan ganda: Monsieur Arnaud diperkenalkan dengan umur dan riwayat yang sama di Garam 17 dan
+  32; yang kedua diganti rujukan ke pertemuan terakhir.
+- Fakta dunia nyata yang bisa dihitung ternyata keliru. Marc jatuh lewat tengah malam 14 Oktober 2015, sehari
+  setelah bulan baru (13 Oktober 2015), jadi Noémie yang "memandang bulan" (Garam 34) dan "bulan separuh" pukul tiga
+  pagi (Garam 48) mustahil; kini bintang. Portugal berlalu lintas lajur kanan: van yang mau menyejajari mobil pindah
+  ke lajur kiri, bahu jalan ada di kanan, dan rambu autoestrada berwarna biru, bukan hijau (Ubin 33). Fajar di Porto
+  pada 2 April sekitar pukul 06.50, jadi tokoh yang bangun "pukul enam" setelah langit berubah abu-abu kini bangun
+  pukul tujuh. Pukul 11.52 bukan "pagi tadi".
+- Koreksi yang salah: "Bibinya tuli" di Ubin 34 sempat dihapus karena dikira bertabrakan dengan Ubin 41, padahal Ubin
+  36 menulis "Bibinya tuli dan matanya sudah kabur". Menghapus detail juga di-grep dulu ke seluruh novel, sama seperti
+  mengubahnya. Kalimatnya dikembalikan.
+- Bab pembuka yang diceritakan ulang dari mata tokoh lain (Garam 41, Sandro, malam parkiran di Garam 1) bertabrakan
+  di hampir setiap detail fisik: tempat Sandro menunggu, lift yang rusak dan tangga darurat, siapa yang lari ke mana,
+  urutan pertanyaan, berlutut, dan tembakan. Blok parkiran Garam 41 ditulis ulang mengikuti Garam 1 (pilar 2-C, tangga
+  pukul 03.15, pertanyaan tentang Oktober, gerbang 03.42); dialog dan kalimat Sandro dipertahankan. Umur Noémie saat
+  ayahnya meninggal 20 di Garam 2 dan 19 di bab lain; kini 19. Garam 23 menyebut aïoli "makan siang", padahal pesta
+  di kapal pukul 20.00.
+- Kutipan tulisan di Ubin 30 ("Altura 158") diselaraskan kata demi kata dengan catatan penjahit di Ubin 13. Warna jas
+  Duarte dicek per adegan: biru tua di kafe pertama (Ubin 11), abu-abu di pemakaman. Rantai jam Arenc (Garam 24-28):
+  pilar "sembilan jam" menjadi "hampir dua belas jam", karena Noémie berangkat pukul 08.40 dan Sandro datang pukul 22.03. "Sapu tangan" (14 tempat di
+  Ubin) menjadi "saputangan" sesuai KBBI.
+- cek.py punya dua detektor baru dengan uji: PERSIS ("persis wajah ibunya", "persis saat", "persis di"; yang sah
+  "persis seperti", "tahu persis apa") dan HURUF-BESAR (teks tertulis berhuruf kapital di narasi di luar `<em>`, seperti
+  GRUE 7 atau CHAMBRE FROIDE; singkatan IGD, PSP, P3K dan angka Romawi dikecualikan). Menutup "persis" tidak boleh
+  menaikkan "seperti" melewati batas 5,0 per 1.000 kata; sebagian diganti "mirip", "sebagaimana", atau disusun ulang.
+- Antrean terbit: browser CDP 9223 tertutup ketika pekerja mati karena fork gagal, dan pekerja yang dinyalakan ulang
+  menandai sembilan bab GAGAL dalam satu menit (ECONNREFUSED). Sebelum menyalakan pekerja, cek port dengan
+  `curl 127.0.0.1:9223/json/version`; kalau mati, buka profil Antigravity dengan --remote-debugging-port=9223 dan
+  buat ulang tab slot kk dan kkcek dengan retab.mjs. Baris log "OK ... ERR timeout" berarti bab terbit tetapi belum
+  terverifikasi, jadi bab itu dimasukkan lagi ke antrean.
 - Baca ulang Garam 15-18 dan Ubin 14-19 menemukan 39 tabrakan yang lolos dari semua alat. Perubahan yang tidak
   merambat: "lima jam" di jendela (Garam 16) diubah menjadi "empat jam lebih" agar cocok dengan jam bangun dan jam
   mobil datang, tetapi Garam 17 masih mengingat "lima jam". Nama alun-alun di L'Estaque dibuat umum di Garam 16,

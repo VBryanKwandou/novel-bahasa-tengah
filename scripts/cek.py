@@ -20,6 +20,10 @@ bentuk berawalan ku-/kau-/di- ("kubilang", "dikasih"); "terbilang" dan "berbilan
 dan diam pada contoh bersih.
 BANDING: perbandingan "lebih tinggi dari(ku)" yang seharusnya "daripada" (PUEBI). "lebih dari dua" dan "lebih jauh
 dari rumah" tidak ditandai.
+PERSIS: perbandingan yang terpotong, "persis kalimat Mathieu", "persis saat", "persis di"; tulis "persis seperti ..."
+atau "tepat saat/di". Pemakaian keterangan ("tahu persis apa", "tidak persis seragam") tidak ditandai.
+HURUF-BESAR: teks tertulis berhuruf kapital di narasi di luar <em> (label, papan, kartu, layar: GRUE 7, EXIT);
+teks tertulis masuk <em>. Singkatan (IGD, PSP, P3K) dan angka Romawi tidak ditandai.
 """
 import re, sys
 from pathlib import Path
@@ -35,11 +39,14 @@ if "--uji" in argv:
              "Dia membuka pintu dan duduk.\n\nAku bilang kepadanya, lalu kubilang lagi.\n\n"
              "\"Mengapa kamu datang? Dan apakah kamu melihatnya?\"\n\n\"Ia sudah pergi,\" kataku.\n\n"
              "Ia lebih tinggi dariku.\n\nAku nggak tahu, dan tatkala itu ada yang tak terucap.\n\n"
-             "Ia makan di warung \u2014 tanda pisah.\n")
+             "Ia makan di warung \u2014 tanda pisah.\n\n"
+             "Wajahnya persis wajah ibunya. Di pintu tertulis CHAMBRE FROIDE.\n")
     BERSIH = ("Bab Uji Bersih\n\nIa membuka pintu. Jumlahnya terbilang banyak, lebih dari dua.\n\n"
-              "\"Dia bertanya apakah kamu sudah makan,\" kataku.\n\n<em>Ia pergi pagi ini.</em>\n")
+              "\"Dia bertanya apakah kamu sudah makan,\" kataku.\n\n<em>Ia pergi pagi ini.</em>\n\n"
+              "Ia tahu persis apa yang terjadi, persis seperti kemarin. Di pintu tertulis <em>EXIT</em>. "
+              "IGD penuh sejak abad XIX.\n")
     HARUS = ["DASH", "AI", "LISAN", "KAKU", "LOKAL", "DIALOG-KAKU", "BILANG-NARASI", "DIA-NARASI",
-             "IA-DIALOG", "BANDING", "KAPITAL"]
+             "IA-DIALOG", "BANDING", "KAPITAL", "PERSIS", "HURUF-BESAR"]
     with tempfile.TemporaryDirectory() as d:
         Path(d, "001.txt").write_text(BURUK, encoding="utf-8")
         Path(d, "002.txt").write_text(BERSIH, encoding="utf-8")
@@ -138,6 +145,30 @@ def kapital_kecil(narr):
             out.append(narr[max(0, m.start() - 18):m.end() + 6].replace("\n", " "))
     return out
 
+PERSIS_OK_SESUDAH = set("seperti sama serupa apa siapa seberapa bagaimana kapan berapa mengapa kenapa letaknya setiap begitu sekali demikian".split())
+PERSIS_OK_SEBELUM = set("tahu tahunya ingat mengerti paham mengetahui hafal menghafal tidak tak kurang belum sama".split())
+
+def persis_potong(teks):
+    out = []
+    for m in re.finditer(r"\bpersis\s+([\w-]+)", teks, re.I):
+        sebelum = re.findall(r"(\w+)\W*$", teks[max(0, m.start() - 25):m.start()])
+        if m.group(1).lower() in PERSIS_OK_SESUDAH: continue
+        if sebelum and sebelum[-1].lower() in PERSIS_OK_SEBELUM: continue
+        out.append(m.group(0))
+    return out
+
+SINGKATAN = set("IGD UGD ICU IGPN SAMU PSP GNR XRF P3K SIM MSC RJP EKG DNA ATM PIN SMS MRI CCTV GPS USB PDF SUV RER TGV SNCF PSG HIV BMW".split())
+
+def huruf_besar(mentah):
+    t = re.sub(r"<em>.*?</em>", "", mentah, flags=re.S)
+    t = re.sub(r'"[^"]*"', '""', t)
+    out = []
+    for m in re.finditer(r"(?<![\w-])[A-ZÀ-Ý][A-ZÀ-Ý0-9'’]{2,}(?:[ ,.-]+[A-ZÀ-Ý0-9][A-ZÀ-Ý0-9'’]*)*(?!\w)", t):
+        toks = re.findall(r"[A-ZÀ-Ý0-9'’]+", m.group(0))
+        if all(x in SINGKATAN or len(x) < 3 or x.isdigit() or re.fullmatch(r"[IVXLCDM]+", x) for x in toks): continue
+        out.append(m.group(0).strip(" ,.-")[:40])
+    return out
+
 SLOP_ID = re.compile(r"hiruk.?pikuk|lebih dari sekadar|menyelami|bersemayam|tak pelak|tak ayal|\bdimana\b|seiring berjalannya waktu|tidak dapat dipungkiri|saksi bisu|beresonansi|menggantung di udara", re.I)
 bad = tot = n = 0
 for f in sorted(B.glob("[0-9]*.txt")):
@@ -169,6 +200,8 @@ for f in sorted(B.glob("[0-9]*.txt")):
     if m := ia_dialog(L[1] if len(L) > 1 else ""): p.append(f"IA-DIALOG {len(m)} {m[:3]} (dialog memakai dia)")
     if m := BANDING.findall(body): p.append(f"BANDING {len(m)} (lebih ... daripada, bukan dari)")
     if m := kapital_kecil(narr): p.append(f"KAPITAL {len(m)} {m[:3]} (kata kekerabatan sebagai acuan ditulis kapital, PUEBI)")
+    if m := persis_potong(body): p.append(f"PERSIS {len(m)} {m[:3]} (persis seperti ..., tepat saat/di)")
+    if m := huruf_besar(L[1] if len(L) > 1 else ""): p.append(f"HURUF-BESAR {len(m)} {m[:3]} (teks tertulis masuk <em>)")
     if m := SLOP_ID.findall(body): p.append(f"SLOP {sorted(set(x.lower() for x in m))[:5]}")
     ph = PENGHUBUNG.findall(body)
     if len(ph) > 25: p.append(f"PENGHUBUNG {len(ph)} (cek sama/pas/terus/tapi)")
