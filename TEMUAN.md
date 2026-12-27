@@ -4,6 +4,21 @@ Catatan yang mengubah aturan skill. Yang terbaru di atas.
 
 ## 2026-12-27
 
+- Arah sebaliknya dari aturan "dia di dialog, ia di narasi" juga bocor, dan jauh lebih banyak: 279 "ia" di dalam
+  dialog (Ubin 27 bab, Garam 9 bab). Paling sering di monolog panjang tokoh tua yang bercerita, misalnya Rui di Ubin 16
+  (26 kali): "Ia tidak pernah datang ke Vila do Conde." Di mulut tokoh, "ia" terdengar seperti membaca buku. Semua
+  diganti "dia". Kutipan di dalam catatan `<em>` tidak disentuh alat, tetapi satu kutipan yang menyalin ucapan Teresa
+  diselaraskan dengan ucapannya. cek.py kini menandai IA-DIALOG.
+- Pembacaan ulang Ubin 7 sampai 11 dan Garam 7 sampai 10 menemukan sembilan tabrakan pengetahuan dan logika fisik yang
+  lolos dari semua alat. Rui tahu Duarte sudah menelepon Leonor, padahal satu-satunya telepon Duarte kepadanya terjadi
+  hari Senin, dua hari sebelum Duarte menelepon Leonor. Teresa tahu soal kopi hari Jumat yang tidak pernah diceritakan
+  kepadanya. Foto disebut "terbalik" padahal sudah dibalik lagi. Rantai pintu "tidak dilepas", lalu Teresa "membiarkan
+  pintunya tanpa rantai". Sendok "sejak kemarin" di meja samping ranjang, padahal sore itu dipakai di dapur. Paola duduk
+  di satu ujung meja, Aurèle di ujung lain, dan Orsu di kepala meja. "Rumah ini" diucapkan di atas perahu. Noémie
+  berencana mencari telepon padahal ponselnya ada, sehingga alasannya ditambahkan dari bab 4: kartu SIM-nya pernah
+  dipegang Sandro. Ordonneau menyebut lutut yang "dipukuli" padahal bab 6 menunjukkan lutut itu ditembak.
+- Satu fakta lokal tidak bisa dipastikan: Callelongue disebut "ujung rute bus nomor 19". Nomornya diganti uraian umum
+  (desa tempat bus kota berputar balik), karena nomor yang salah lebih merusak daripada nomor yang tidak disebut.
 - Membaca ulang bab 1 sampai 5 kedua novel menemukan dua tabrakan kecil lain yang tak tertangkap alat. Di Garam 4,
   Rocco "wali baptis anak sulung", sedangkan bab 26 dan 27 menulis "ayah baptis" di pembaptisan anak bungsu. Di Ubin
   2, Rui berkata Padre Venâncio menunjukkan dinding kepada polisi tanggal 9, padahal buku harian Venâncio di bab 5

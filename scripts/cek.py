@@ -10,6 +10,8 @@ KAPITAL: kata kekerabatan (Nenek, Kakek, Ayah, Ibu, Paman, Bibi) yang di novel i
 (kapital di tengah kalimat minimal 5 kali) tetapi di narasi masih ditulis kecil sebagai acuan ("flat nenek").
 DIA-NARASI: "dia" sebagai subjek di narasi (di luar dialog dan <em>); narasi memakai "ia". Posisi objek, sesudah
 preposisi, dan kalimat celah ("dia yang ...") tidak ditandai.
+IA-DIALOG: "ia" di dalam dialog ("...") di luar <em>; orang berbicara memakai "dia". Kutipan di dalam catatan
+<em> tidak ditandai.
 BANDING: perbandingan "lebih tinggi dari(ku)" yang seharusnya "daripada" (PUEBI). "lebih dari dua" dan "lebih jauh
 dari rumah" tidak ditandai.
 """
@@ -57,6 +59,14 @@ def dia_narasi(teks):
             continue
         if re.search(r"(?:^|[.,;:!?\"]\s*|\b" + _KONJ + r"\s)$", pre, re.I) or re.match(r"\s+" + _PRED, post):
             out.append((pre[-15:] + m.group(0) + post[:12]).replace("\n", " "))
+    return out
+
+def ia_dialog(teks):
+    t = re.sub(r"<em>.*?</em>", "", teks, flags=re.S)
+    out = []
+    for q in re.findall(r'"([^"\n]*)"', t):
+        for m in re.finditer(r"\b[Ii]a\b", q):
+            out.append(q[max(0, m.start() - 15):m.end() + 12])
     return out
 
 BANDING = re.compile(r"\blebih (?!jauh\b)[a-z]+ dari(?:ku|mu|nya)?\b")
@@ -109,6 +119,7 @@ for f in sorted(B.glob("[0-9]*.txt")):
     if m := re.findall(r"(mengapa|apakah)", dial, re.I): p.append(f"DIALOG-KAKU {len(m)} (kenapa; buang apakah)")
     if m := re.findall(r"bilang", narr, re.I): p.append(f"BILANG-NARASI {len(m)} (di luar dialog pakai berkata)")
     if m := dia_narasi(L[1] if len(L) > 1 else ""): p.append(f"DIA-NARASI {len(m)} {m[:3]} (narasi memakai ia)")
+    if m := ia_dialog(L[1] if len(L) > 1 else ""): p.append(f"IA-DIALOG {len(m)} {m[:3]} (dialog memakai dia)")
     if m := BANDING.findall(body): p.append(f"BANDING {len(m)} (lebih ... daripada, bukan dari)")
     if m := kapital_kecil(narr): p.append(f"KAPITAL {len(m)} {m[:3]} (kata kekerabatan sebagai acuan ditulis kapital, PUEBI)")
     if m := SLOP_ID.findall(body): p.append(f"SLOP {sorted(set(x.lower() for x in m))[:5]}")

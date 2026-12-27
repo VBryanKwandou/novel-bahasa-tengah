@@ -21,7 +21,7 @@ Seperti novel populer yang rapi: kosakata sehari-hari yang dipahami pembaca dari
 | menyantap, bersantap | makan |
 | sesungguhnya | sebenarnya |
 | telah (berulang) | sudah |
-| ia di dalam dialog | dia di dialog; ia tetap di narasi |
+| ia di dalam dialog | dia di dialog; ia tetap di narasi. Monolog panjang tokoh tua yang bercerita paling sering bocor ("Ia tidak pernah datang"). cek.py menandai IA-DIALOG |
 | dia sebagai subjek di narasi | ia ("Setelah aku selesai, ia memandang ke luar jendela"); dia tetap di posisi objek, sesudah preposisi, dan kalimat celah ("dia yang menciumku"). cek.py menandai DIA-NARASI |
 
 | Hindari (gaul/Jakarta) | Pakai |
@@ -119,7 +119,11 @@ bertabrakan. Sebelum menulis ulang ekstra, cari (grep) nama tempat, jam, umur, d
   tokoh lain "pukul setengah dua belas".
 - Pengetahuan narator ikut dicek, bukan hanya tanggal. Rahasia yang baru diakui tokoh di bab 32 tidak boleh sudah
   diketahui narator di bab 2. Untuk setiap benda atau rahasia penting (jam tangan, surat, utang), grep semua
-  kemunculannya dan susun urutan: kapan terjadi, kapan narator tahu, dari siapa.
+  kemunculannya dan susun urutan: kapan terjadi, kapan narator tahu, dari siapa. Hal yang sama berlaku untuk tokoh
+  lain: tokoh yang tahu sesuatu harus pernah diberi tahu atau melihatnya di halaman sebelumnya.
+- Logika fisik dalam satu adegan dibaca ulang: siapa memegang apa, benda menghadap ke atas atau terbalik, rantai pintu
+  terpasang atau dilepas, di mana tokoh berada saat mengucapkan "rumah ini", berapa ujung meja makan.
+- Fakta lokal yang tidak bisa dipastikan (nomor rute bus, jadwal) dibuat umum, bukan ditebak.
 
 ## 4. Alur kerja per bab
 
@@ -127,7 +131,7 @@ bertabrakan. Sebelum menulis ulang ekstra, cari (grep) nama tempat, jam, umur, d
 2. Tulis ulang seluruh bab sekaligus (bukan cari-ganti kata), mengikuti §1 dan §2.
 3. Simpan, jalankan `python scripts/cek.py FOLDER_BAB NNN NNN` (skrip skill ini), `python scripts/ritme.py FOLDER_BAB
    NNN NNN`, dan `python lint.py NNN NNN` di folder novel kalau ada (lint novel juga memeriksa unsur Indonesia). Target:
-   tanpa KATA/DASH/AI/KAKU/KAPITAL/BANDING/DIA-NARASI, LISAN 0, PENGHUBUNG wajar (sisa sah: "sama" = serupa, "terus" = terus-menerus, "pas" =
+   tanpa KATA/DASH/AI/KAKU/KAPITAL/BANDING/DIA-NARASI/IA-DIALOG, LISAN 0, PENGHUBUNG wajar (sisa sah: "sama" = serupa, "terus" = terus-menerus, "pas" =
    cocok, "bilang" di dialog), dan tanpa ">" di ritme.py kecuali ada alasan yang dicatat. "tanah liat" bukan lisan.
    Untuk novel panjang, kerjakan per bab berurutan dan catat satu baris per bab di file progres (sebelum, sesudah,
    catatan), supaya pekerjaan bisa dilanjutkan kalau terhenti.
