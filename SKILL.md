@@ -71,6 +71,8 @@ Daftar padanan lengkap dan checklist narasi: references/pilihan-kata-literer.md 
 
 - Gabungkan potongan berurutan dengan penghubung: karena, sehingga, sementara, ketika, lalu, tetapi, padahal.
 - Setiap kalimat jelas siapa melakukan apa. Paragraf narasi 3 sampai 6 kalimat yang terhubung.
+- Kalimat lanjutan tanpa subjek mewarisi subjek kalimat sebelumnya. "Telinga Ibu belum pernah kulihat. Selalu
+  digelung." berarti telinganya yang digelung. Tulis subjeknya: "Rambut Ibu selalu digelung."
 - Kalimat pendek hanya di puncak ketegangan, beberapa per adegan.
 - Obat potongan pendek jangan sampai menjadi kalimat raksasa. Kalimat 45 kata ke atas dibaca satu per satu dan dipecah
   bila subjek dan predikatnya dipisah dua anak kalimat atau lebih, bila ada dua "padahal" atau lima "yang", atau bila
@@ -163,6 +165,24 @@ bertabrakan. Sebelum menulis ulang ekstra, cari (grep) nama tempat, jam, umur, d
   mengikuti adegan asli.
 - Cuplikan dicek ulang setiap kali babnya berubah. Cuplikan yang menyebut tempat atau fakta yang sudah dibuang dari
   bab (tokoh menelepon "dari Lisbon") ikut ditulis ulang sebelum bab diterbitkan ulang.
+- Adegan yang diceritakan lebih dari dua kali dibuatkan daftar kecil sebelum ekstra terakhirnya ditulis: setiap bab
+  yang menyentuhnya, siapa hadir, siapa tahu apa, dan kalimat yang diucapkan. Pagi bom di Garam muncul di lima bab, dan
+  ekstra harus cocok dengan kelimanya, termasuk tindakan tokoh lain yang hanya disebut sambil lalu (ponsel yang
+  dipinjam pukul tujuh).
+- Satu konvensi lantai untuk seluruh novel. Di novel ini lantai satu = lantai dasar, jadi *primeiro andar*, *first
+  floor*, dan *premier étage* = lantai dua. Setelah mengubah lantai, grep `lantai (satu|dua|tiga|1|2|3)` ke seluruh novel.
+- Benda, layanan, dan teknologi yang punya tahun mulai (nama kereta, model ponsel, aplikasi) dicek terhadap tahun
+  adegan. Kereta Alfa Porto-Lisbon baru ada tahun 1987.
+- Kalau tokoh melarang atau merencanakan sesuatu lalu bab lain menunjukkan hal itu tetap terjadi, salah satu bab memuat
+  jembatannya (tokoh tahu larangannya akan dilanggar, atau pelanggarannya terlihat). Tanpa jembatan, pembaca mengira
+  salah tulis.
+- Bilangan yang bisa terbaca ganda ditulis dengan satuannya: "enam puluh dua tarikan napas", bukan "napas pelan, enam
+  puluh dua".
+- Sebelum menyelaraskan satu fakta ke satu bab, grep fakta itu di semua bab. Kalau dua bab memberi dua titik awal
+  untuk kebiasaan yang sama (niat di satu bab, tindakan di bab lain), pakai yang diketahui narator bab yang sedang
+  diperbaiki. Menyelaraskan ke bab pertama yang ditemukan bisa mematahkan bab ketiga.
+- Balasan yang menjawab ucapan lama dibuat dikenali sebagai kutipan ("Dulu aku berkata tidak ada pintu"), bukan
+  parafrase yang maknanya bergeser.
 
 ## 4. Alur kerja per bab
 

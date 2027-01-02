@@ -2,6 +2,51 @@
 
 Catatan yang mengubah aturan skill. Yang terbaru di atas.
 
+## 2027-01-02
+
+- Baca ulang bab ekstra (Garam 36-50, Ubin 37-50) berdampingan dengan bab utama yang dirujuknya menghasilkan 138
+  penggantian di 34 bab (19 Ubin, 15 Garam). Tidak satu pun tertangkap alat. Satu adegan bisa diceritakan lima bab:
+  pagi bom 23 Januari muncul di Garam 20 (Noémie), 24 (pengakuan Julien), 32 (buku catatan), 43 (Julien), dan 47
+  (Aurèle). Di Garam 47 Julien langsung naik ke kamar dan tidak pernah mendengar rencana ke apotek, padahal tiga bab
+  lain menulis ia meminjam ponsel Paola pukul tujuh "untuk menelepon Lou" dan mengirim jam serta tempat. Adegan itu
+  kini memuat Paola yang menyebut rencananya dan Julien yang mengetik kurang dari dua menit. Di bab yang sama Aurèle
+  "sudah menceritakan" kisah nenek dan bunga kuning di dermaga, padahal Garam 14 dan 20 menulis ia hanya menjawab
+  "orang yang tidak setia" dan kisah nenek baru keluar di mobil.
+- Malam 14 Oktober 2015 dari mata Sandro (Garam 42) ditulis ulang mengikuti cerita Aurèle di Garam 20: Sandro pulang
+  lewat pukul dua, berjalan masuk ke laut, Aurèle turun membawa senter sekitar pukul tiga, dan kabar kecelakaan baru
+  terdengar pukul sembilan dari radio dapur Paola. Versi lama menaruh Sandro di bar Vieux-Port pukul tujuh pagi.
+  Garam 20 ikut disesuaikan: "Dia pulang pukul tiga pagi" menjadi "Pukul tiga pagi kutemukan dia di Pauletta".
+- Kesalahan Noémie di Garam 3 adalah menyebut pilar C, nomor yang tidak pernah disebut di berita. Ordonneau (Garam 48)
+  mengingatnya sebagai "kamera di pilar B rusak", alasan yang tidak ada di bab 3. Ordonneau juga melarang pengacaranya
+  menyerang Noémie, lalu di Garam 50 pengacara itu bertanya dua jam tentang gunting dan silet. Satu anak kalimat kini
+  menjembatani keduanya ("aku tahu pengacara semahal itu tetap akan memakainya").
+- Ubin 48 (Duarte) bertabrakan dengan Ubin 8, 11, 15, 16, 17, dan 38 di 14 fakta: jam telepon (sore), bunyi ucapan
+  Leonor, siapa datang lebih dulu, fotokopi halaman katalog, arsip di lemari besi, tanggal 14 Maret yang seharusnya
+  2 April, mobil yang dibuntuti, dan siapa yang melempar sandal. Ubin 45 dan 46 (1984) bertabrakan dengan Ubin 2, 3,
+  dan 16: jas pernikahan Rui dijahit Marta pada 1983 dan sejak itu mereka tidak pernah berbicara, jadi Marta yang
+  menelepon Rui di kantor polisi pada 1984, tanpa pesanan jas kedua. Katalog tiba tiga minggu sebelum lelang.
+- Konvensi lantai (lantai satu = lantai dasar) bocor di sepuluh tempat: ruang hotel di *primeiro andar* ditulis lantai
+  satu empat kali (kini lantai dua), Dona Hermínia di "lantai 1" dua kali, Teresa "di lantai satu" dua kali, dan flat
+  Nenek yang ada di lantai tiga ditulis "lantai dua" di dua ekstra berlatar masa lalu (Ubin 42 dan 47).
+- Fakta dunia nyata: layanan kereta Alfa Porto-Lisbon baru mulai 1987, jadi "kereta Alfa" pada 1984 (Ubin 46)
+  anakronisme; kini "kereta ekspres". Ubin dari akhir abad ke-18 yang "hampir tiga ratus tahun" menjadi "lebih dari dua
+  ratus tahun". Sehari setelah bulan baru tidak ada "bulan separuh" di atas derek (Garam 42). Pulau Maïre ada di barat
+  daya Les Goudes. Tusuk balik orang kidal bergerak dari kiri ke kanan; Ubin 42 dan 47 menulis kebalikannya. Malaria
+  tidak "menular dari kapal kargo".
+- Hitungan: "tiga orang" tewas di L'Estaque padahal Dominique sendiri menyebut dua (Garam 25); Leonor belajar di Lisbon
+  pada umur 20 dan kini 28, jadi "delapan tahun silam"; cicilan jam tangan dari April sampai pernikahan September
+  "tujuh bulan" menjadi lima; latihan suara Graça 1979-1984 "tiga tahun" menjadi lima. Bilangan tanpa satuan
+  menyesatkan: "napas pelan, enam puluh dua" terbaca sebagai laju per menit, kini "enam puluh dua tarikan napas".
+- Perbaikan kami sendiri mematahkan bab lain. Putaran sebelumnya menyelaraskan gelung rambut Marta di Ubin 45 dengan
+  Ubin 42 ("sejak Isabel lahir", Agustus 1979), padahal Ubin 36 menulis rambutnya masih pendek pada Oktober 1980.
+  Ubin 42 memuat niat, Ubin 36 memuat tindakan, dan narator Ubin 45 (Teresa) tahu yang kedua. Kini "sejak Nando Rocha
+  memanggil namanya di São Bento".
+- Dua bentuk kecil keluhan kurator "kalimat yang tidak nyambung". Kalimat lanjutan tanpa subjek mewarisi subjek
+  sebelumnya: "Telinga Ibu belum pernah kulihat, Ma. Selalu digelung." berarti telinganya yang digelung; kini "Rambut
+  Ibu selalu digelung." Balasan atas ucapan lama harus dikenali sebagai kutipan: "Tidak ada pintu yang terkunci sejak
+  sepuluh tahun lalu" (Garam 49) tidak terbaca sebagai jawaban atas "Tidak ada pintu. Pintunya sudah dikunci sejak
+  sepuluh tahun lalu" (Garam 30); kini "Dulu aku berkata tidak ada pintu."
+
 ## 2026-12-27
 
 - Baca ulang Garam 29-35 dan Ubin 30-36 menemukan 30 tabrakan lagi (15 per novel) yang lolos dari semua alat. Kehadiran tokoh:
