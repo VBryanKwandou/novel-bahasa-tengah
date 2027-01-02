@@ -28,14 +28,14 @@ subset 31 novel orang pertama, karena kedua novel kita bernarator aku.
 |---|---:|---:|---:|---:|
 | "lalu" di narasi (1) | 2,0 | 4,1 | 7,6 → 1,5 | 7,5 → 0,9 |
 | tag dialog kata/katanya/kataku (1) | 1,4 | 4,1 | 7,4 → 1,8 | 9,8 → 1,6 |
-| "seperti" di narasi (1) | 3,0 | 5,6 | 5,3 → 2,8 | 6,6 → 2,7 |
+| "seperti" di narasi (1) | 3,0 | 5,6 | 5,3 → 3,1 | 6,6 → 3,0 |
 | "tak" di narasi (1) | 3,9 | 14,4 | 0,0 → 3,2 | 0,0 → 4,6 |
 | "tidak" di narasi (1) | 10,0 | 17,5 | 17,3 → 12,6 | 19,2 → 11,3 |
-| % kalimat narasi 6 kata atau kurang | 28,0 | 47,8 | 35,4 → 27,0 | 45,7 → 24,0 |
-| % kalimat berawal "Aku" (novel orang pertama) (1) | 10,3 | 20,6 | 13,3 → 10,9 | 20,0 → 12,9 |
+| % kalimat narasi 6 kata atau kurang | 28,0 | 47,8 | 35,4 → 26,9 | 45,7 → 24,0 |
+| % kalimat berawal "Aku" (novel orang pertama) (1) | 10,3 | 20,6 | 13,3 → 10,8 | 20,0 → 12,9 |
 | pasangan "Aku" beruntun per 100 kalimat (orang pertama) (1) | 0,0 | 3,0 | 1,6 → 0,5 | 4,0 → 0,5 |
-| "tidak" per 1.000 kata dialog | 4,2 | 25,9 | 25,8 → 21,7 | 27,6 → 24,8 |
-| "Anda" per 1.000 kata dialog | 0,0 | 3,6 | 6,1 → 0,3 | 2,4 → 0,2 |
+| "tidak" per 1.000 kata dialog | 4,2 | 25,9 | 25,8 → 21,8 | 27,6 → 24,8 |
+| "Anda" per 1.000 kata dialog | 0,0 | 3,6 | 6,1 → 0,2 | 2,4 → 0,2 |
 | kata lisan di narasi | 1,2 | 15,8 | 0,2 → 0,0 | 0,0 → 0,0 |
 | kata lisan di dialog | 38,7 | 169,4 | 0,2 → 0,0 | 0,0 → 0,0 |
 | panjang kalimat narasi (kata) | 10,9 | 17,4 | 11,7 → 13,1 | 8,8 → 12,1 |

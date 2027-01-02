@@ -4,6 +4,12 @@ Catatan yang mengubah aturan skill. Yang terbaru di atas.
 
 ## 2027-01-02
 
+- Sesudah 138 penggantian kesinambungan, tabel di references/riset-korpus-browser.md diukur ulang: "seperti" naik dari
+  2,8 / 2,7 ke 3,1 / 3,0 (Ubin / Garam, median korpus 3,0), kalimat narasi 6 kata atau kurang 26,9 / 24,0 persen,
+  kalimat berawal Aku 10,8 / 12,9 persen, "Anda" 0,2 / 0,2 per 1.000 kata dialog. Setiap bab tetap di bawah batas
+  ritme.py, tetapi kalimat baru dari putaran isi menggeser angka keseluruhan. Ritme diukur ulang sesudah setiap
+  putaran, bukan hanya sesudah putaran ritme. scripts/batas.json tidak ditimpa: "seperti" 5,0 sengaja lebih ketat
+  daripada p90 korpus.
 - Baca ulang bab ekstra (Garam 36-50, Ubin 37-50) berdampingan dengan bab utama yang dirujuknya menghasilkan 138
   penggantian di 34 bab (19 Ubin, 15 Garam). Tidak satu pun tertangkap alat. Satu adegan bisa diceritakan lima bab:
   pagi bom 23 Januari muncul di Garam 20 (Noémie), 24 (pengakuan Julien), 32 (buku catatan), 43 (Julien), dan 47
