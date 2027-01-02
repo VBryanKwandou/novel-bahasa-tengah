@@ -21,8 +21,11 @@ Catatan yang mengubah aturan skill. Yang terbaru di atas.
   merujuk telepon empat menit dua belas detik di Garam 13. Kini ponsel Paola diambil dari meja dan bergetar di meja;
   versi 23 Desember juga menaruh getaran itu di meja.
 - Sapu DOM 100 bab KaryaKarsa (50 Ubin, 50 Garam) sesudah putaran 138 penggantian: 100 COCOK (judul, cuplikan, dan
-  setiap paragraf). Wattpad (Dancing with a Stranger): bab 1 sampai 51 COCOK; di bab 52 Wattpad menampilkan
-  pemeriksaan manusia, dan cek berhenti di situ.
+  setiap paragraf). Wattpad (Dancing with a Stranger): 130 dari 130 bab sama dengan naskah di setiap paragraf. Bab
+  121 sampai 130 sempat tercatat BEDA hanya karena alat cek mengharapkan judul "Chapter N: ...", padahal Wattpad
+  memberi judul ekstra "Extra 1: ..." sampai "Extra 10: ..."; alatnya sudah dibetulkan. Pemeriksaan manusia muncul di
+  bab 17, 32, dan 52 saat bab dibuka beruntun dengan jeda 5 sampai 8 detik, dan tidak dilewati. Dengan jeda 75 sampai
+  120 detik per bab, bab 52 sampai 130 (79 bab) selesai tanpa pemeriksaan.
 - Sesudah 138 penggantian kesinambungan, tabel di references/riset-korpus-browser.md diukur ulang: "seperti" naik dari
   2,8 / 2,7 ke 3,1 / 3,0 (Ubin / Garam, median korpus 3,0), kalimat narasi 6 kata atau kurang 26,9 / 24,0 persen,
   kalimat berawal Aku 10,8 / 12,9 persen, "Anda" 0,2 / 0,2 per 1.000 kata dialog. Setiap bab tetap di bawah batas
