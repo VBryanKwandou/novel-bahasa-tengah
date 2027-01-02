@@ -183,6 +183,16 @@ bertabrakan. Sebelum menulis ulang ekstra, cari (grep) nama tempat, jam, umur, d
   diperbaiki. Menyelaraskan ke bab pertama yang ditemukan bisa mematahkan bab ketiga.
 - Balasan yang menjawab ucapan lama dibuat dikenali sebagai kutipan ("Dulu aku berkata tidak ada pintu"), bukan
   parafrase yang maknanya bergeser.
+- Ekstra yang menceritakan ulang adegan dari mata pelakunya memuat setiap tindakan yang di bab utama diakui pelaku
+  itu: luka yang katanya ia dapat di sana, kertas yang katanya ia selipkan. Tindakan itu juga harus mungkin secara
+  fisik. Kertas yang menyebut kartu SIM baru bisa ditulis sesudah kartunya dicabut. Kalau narator bab utama terus
+  menatap pelaku, beri narator itu saat tidak melihat (memejamkan mata) dan tulis saat itu di kedua bab.
+- Tulisan yang dikutip lebih dari sekali (kertas, surat, pesan) ditulis sama persis setiap kali. Grep isinya ke
+  seluruh novel. Kutipan yang membuang kalimat pertamanya terbaca seperti kertas lain.
+- Benda serupa dicatat terpisah: pemilik, tempat biasanya, dan nasibnya (dibuang, dikembalikan, disita). Di Garam ada
+  dua ponsel yang sama-sama dipakai untuk "menelepon Lou": ponsel cadangan biru dari laci (dibuang ke laut di bab
+  13) dan ponsel Paola di meja dapur (dipinjam pagi bom). Penyelaras yang hanya mencocokkan frasa akan mencampur
+  keduanya.
 
 ## 4. Alur kerja per bab
 

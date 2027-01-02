@@ -4,6 +4,25 @@ Catatan yang mengubah aturan skill. Yang terbaru di atas.
 
 ## 2027-01-02
 
+- Garam 41 (parkiran, dari mata Sandro) melewatkan dua hal yang di bab utama diakui Sandro. Yang pertama tembakan
+  Rocco yang menyerempet pinggangnya (Garam 3: "Rocco menembak sekali, dari bawah, waktu dia pura-pura berlutut";
+  Garam 19: "Lagi-lagi peluru hanya menyerempet"). Yang kedua kertas "S." di saku parka Noémie (Garam 2, 3, 15). Isi
+  kertas itu menyebut kartu SIM, jadi baru bisa ditulis sesudah kartunya dicabut, padahal Noémie terus menatap
+  tangannya. Kini Noémie memejamkan mata sesudah perintah terakhir (Garam 1), dan Sandro menulis kartu itu saat itu
+  (Garam 41). Garam 41 juga kini memuat jeda beberapa menit sebelum Noémie masuk, dua selongsong yang dipungut
+  (Ordonneau: "tak ada selongsong"), dan luka lama yang terbuka lagi di gang. Garam 2 menaruh parka "tersampir di
+  kursi pengemudi", padahal Noémie memakainya sejak turun tangga. Garam 4 dan 32 mengutip kertas itu tanpa kalimat
+  pertamanya. Cuplikan Garam 1 menaruh Noémie "di samping Fiat Panda", padahal ia baru melewati pintu besi. Kecuali
+  cuplikan, semuanya sisa naskah lama (versi Gemini sudah memuatnya). Tidak satu pun tertangkap alat.
+- Perbaikan kami sendiri di Garam 47 (pagi bom) mencampur dua ponsel. Julien meminjam ponsel Paola, yang biasa
+  ditinggal di meja dapur (Garam 21, 24, 32), tetapi perbaikan itu menulis Paola mengambil "ponsel biru itu dari
+  laci dapur" dan balasan berdengung dari laci. Ponsel plastik biru dari laci itu sudah dibuang Noémie ke laut pada
+  Kamis sebelumnya (Garam 13, 21). Penyebabnya frasa "ponsel biru di laci dapur Paola" di Garam 32 dan 43, yang
+  merujuk telepon empat menit dua belas detik di Garam 13. Kini ponsel Paola diambil dari meja dan bergetar di meja;
+  versi 23 Desember juga menaruh getaran itu di meja.
+- Sapu DOM 100 bab KaryaKarsa (50 Ubin, 50 Garam) sesudah putaran 138 penggantian: 100 COCOK (judul, cuplikan, dan
+  setiap paragraf). Wattpad (Dancing with a Stranger): bab 1 sampai 51 COCOK; di bab 52 Wattpad menampilkan
+  pemeriksaan manusia, dan cek berhenti di situ.
 - Sesudah 138 penggantian kesinambungan, tabel di references/riset-korpus-browser.md diukur ulang: "seperti" naik dari
   2,8 / 2,7 ke 3,1 / 3,0 (Ubin / Garam, median korpus 3,0), kalimat narasi 6 kata atau kurang 26,9 / 24,0 persen,
   kalimat berawal Aku 10,8 / 12,9 persen, "Anda" 0,2 / 0,2 per 1.000 kata dialog. Setiap bab tetap di bawah batas
